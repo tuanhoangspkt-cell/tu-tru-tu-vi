@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Huyền Không Mệnh Lý • Tứ Trụ Bát Tự &amp; Tử Vi Đẩu Số Đa Trường Phái Chuyên Sâu</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="hk-app">
+  <div class="app-wrapper">
+    <!-- 1. HEADER THANH LỊCH & TỦ HỒ SƠ GIA ĐÌNH -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="bagua-logo" title="Thái Cực Âm Dương">☯</div>
+        <div class="brand-title">
+          <h1>HUYỀN KHÔNG MỆNH LÝ • BÁT TỰ &amp; TỬ VI CHUYÊN SÂU</h1>
+          <p>Hệ thống phân tích Mệnh Lý Học Đa Trường Phái • Hợp Hôn • Trạch Nhật • Phong Thủy • Đặt Tên</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn" id="btn-trigger-search" title="Tìm kiếm chuyên đề nhanh (Ctrl + K)">🔍 Tìm Kiếm <kbd style="font-size:0.68rem;padding:2px 4px;background:rgba(0,0,0,0.06);border-radius:4px;margin-left:2px">Ctrl K</kbd></button>
+        <button type="button" class="btn" id="btn-open-chart-library" title="Quản lý và chuyển nhanh lá số đã lưu">📁 Sổ Tay Lá Số (<span id="vault-count-badge">0</span>)</button>
+        <button type="button" class="btn" id="btn-open-dossier" onclick="App.openDossierModal()" title="Bản Tổng Hợp 1 Trang: Tứ Trụ × Tử Vi × Bản Đồ Sao × Thần Số Học">📑 Toàn Thư 4 Hệ</button>
+        <button type="button" class="btn btn-primary" id="btn-print" title="Xuất báo cáo PDF hoặc in ấn chuẩn khổ A4">🖨️ In / Xuất PDF</button>
+        <button type="button" class="btn" id="btn-share-link" title="Sao chép đường link chia sẻ lá số này">🔗 Chia Sẻ</button>
+        <button type="button" class="btn" id="btn-prev-hour" title="Lùi 1 giờ Địa Chi (-2 tiếng)">⏪ Giờ Trước</button>
+        <button type="button" class="btn" id="btn-next-hour" title="Tiến 1 giờ Địa Chi (+2 tiếng)">Giờ Sau ⏩</button>
+        <div class="font-zoom-wrap" style="display:inline-flex;border:1px solid var(--border-light);border-radius:20px;overflow:hidden;background:var(--bg-surface)">
+          <button type="button" id="btn-font-dec" style="border:none;background:transparent;padding:6px 10px;font-size:0.8rem;font-weight:700;cursor:pointer;color:var(--text-body)" title="Giảm cỡ chữ">A-</button>
+          <button type="button" id="btn-font-inc" style="border:none;background:transparent;padding:6px 10px;font-size:0.8rem;font-weight:700;cursor:pointer;color:var(--text-body);border-left:1px solid var(--border-light)" title="Tăng cỡ chữ">A+</button>
+        </div>
+        <button type="button" class="btn" id="btn-theme-toggle" title="Chuyển đổi giao diện Sáng / Tối (Dark Mode)">🌓 Chế Độ Tối</button>
+        <button type="button" class="btn" id="btn-toggle-form">🔼 Thu gọn khung nhập</button>
+      </div>
+    </header>
+
+    <!-- BANNER TRANG BÌA KHI IN ẤN / XUẤT BÁO CÁO PDF (CHỈ HIỂN THỊ KHI IN) -->
+    <div id="print-report-header" class="print-only-banner">
+      <div class="print-brand-row">
+        <div class="print-logo">☯ HUYỀN KHÔNG MỆNH LÝ</div>
+        <div class="print-doc-title">HỒ SƠ BẢN MỆNH &amp; TỔNG ĐOÁN VẬN THẾ TOÀN CẢNH</div>
+      </div>
+      <div class="print-info-grid" id="print-profile-info"></div>
+      <div class="print-date-stamp">Ngày lập báo cáo: <span id="print-current-date"></span> • Bản quyền hệ thống Huyền Không Mệnh Lý</div>
+    </div>
+
+    <!-- 2. KHUNG NHẬP THÔNG TIN & TỦ HỒ SƠ ĐÃ LƯU -->
+    <section class="control-panel" id="control-panel">
+      <div class="panel-top-bar">
+        <div class="active-profile-summary" id="active-profile-bar">
+          <strong>📋 Tủ Hồ Sơ Mệnh Lý:</strong> Chọn lá số đã lưu bên dưới hoặc nhập thông tin người mới
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <select id="vault-select" class="form-control" style="padding:5px 10px;font-size:0.82rem;min-width:210px">
+            <option value="">🗂️ Tủ Hồ Sơ (Chưa có)</option>
+          </select>
+          <button type="button" class="chip" id="btn-delete-vault" title="Xóa hồ sơ đang chọn trong tủ">🗑️ Xóa</button>
+          <button type="button" class="chip" id="btn-export-vault" title="Tải file sao lưu Tủ Hồ Sơ (.json)">📥 Sao Lưu</button>
+          <button type="button" class="chip" id="btn-import-vault" title="Khôi phục Tủ Hồ Sơ từ file (.json)">📤 Khôi Phục</button>
+          <input type="file" id="inp-import-vault" accept=".json" style="display:none" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="inp-name">Họ và Tên</label>
+          <input type="text" id="inp-name" class="form-control" value="Nguyễn Minh Quân" placeholder="Nhập họ tên đương số..." />
+        </div>
+
+        <div class="form-group">
+          <label for="inp-gender">Giới Tính</label>
+          <select id="inp-gender" class="form-control">
+            <option value="male">Nam Mệnh (Càn Tạo)</option>
+            <option value="female">Nữ Mệnh (Khôn Tạo)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inp-cal-type">Loại Lịch</label>
+          <select id="inp-cal-type" class="form-control">
+            <option value="solar">Dương Lịch</option>
+            <option value="lunar">Âm Lịch (UTC+7)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inp-date">Ngày Tháng Năm Sinh</label>
+          <input type="date" id="inp-date" class="form-control" value="1984-05-18" />
+        </div>
+
+        <div class="form-group">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <label for="inp-time" style="margin-bottom:0">Giờ Phút Sinh</label>
+            <a href="javascript:void(0)" onclick="App.quickJump('rectify')" style="font-size:0.75rem;color:var(--brand-primary);text-decoration:underline;font-weight:700;display:inline-flex;align-items:center;gap:3px" title="Bấm để mở trắc nghiệm 10 câu hỏi xác định giờ sinh chuẩn">
+              <span>🔮 Chưa rõ giờ? Trắc nghiệm 10 câu</span>
+            </a>
+          </div>
+          <input type="time" id="inp-time" class="form-control" value="09:30" />
+        </div>
+
+        <div class="form-group">
+          <label for="inp-city">Nơi Sinh (Kinh độ)</label>
+          <select id="inp-city" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:0.78rem">
+              <input type="checkbox" id="inp-tst" checked />
+              Chân Thái Dương
+            </label>
+            <label style="display:flex;align-items:center;gap:4px;cursor:pointer;font-size:0.76rem;color:var(--brand-primary);font-weight:600" title="Tự động lưu lại lá số vào danh sách khi bấm Lập Lá Số để không phải nhập lại">
+              <input type="checkbox" id="inp-auto-save" checked />
+              Tự động lưu
+            </label>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-analyze" style="width:100%;justify-content:center">
+            ✨ Lập Lá Số &amp; Luận Giải
+          </button>
+        </div>
+      </div>
+
+      <!-- TỦ HỒ SƠ ĐÃ LƯU (THAY THẾ LÁ SỐ MẪU) -->
+      <div class="saved-profiles-panel" id="saved-profiles-container">
+        <div class="saved-profiles-head">
+          <div class="saved-profiles-title">
+            <span>📂</span>
+            <span>Danh Sách Lá Số Đã Lưu (Bấm Để Xem Ngay):</span>
+            <span class="saved-count-badge" id="saved-count-badge">0 lá số</span>
+          </div>
+          <div class="saved-profiles-actions">
+            <button type="button" class="btn-save-current" id="btn-save-current-profile" title="Lưu thông tin hiện tại vào danh sách để dùng lại bất kỳ lúc nào">
+              💾 Lưu Lá Số Này
+            </button>
+            <button type="button" class="chip" id="btn-new-profile" title="Làm trắng biểu mẫu để nhập lá số người mới">
+              ➕ Nhập Người Mới
+            </button>
+          </div>
+        </div>
+        <div class="saved-chips-list" id="saved-profile-chips">
+          <!-- Dynamic profile chips rendered from LocalStorage -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. THANH TÓM TẮT 4 THÔNG SỐ CỐT LÕI -->
+    <section class="summary-ribbon" id="summary-ribbon"></section>
+
+    <!-- 3B. BẢN TIN VẬN KHÍ HÔM NAY CÁ NHÂN HÓA (THU GỌN / MỞ RỘNG LINH HOẠT) & THANH TÌM KIẾM NHANH -->
+    <section class="daily-and-search-wrap">
+      <div class="daily-luck-banner" id="daily-luck-banner"></div>
+      <div class="global-search-bar" id="global-search-bar">
+        <div class="search-input-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="inp-global-search" class="form-control" placeholder="Tìm nhanh bất kỳ chủ đề nào (VD: Dụng thần, Tài khố, Đào hoa, Mua nhà, Dạ dày, Màu xe, Kinh dịch...)" autocomplete="off" />
+          <button type="button" class="chip" id="btn-clear-search" style="display:none">✕ Xóa</button>
+        </div>
+        <div class="quick-jump-pills">
+          <span style="font-size:0.76rem;font-weight:800;color:var(--brand-primary)">⚡ Mở nhanh:</span>
+          <button type="button" class="chip" onclick="App.quickJump('daily')">☀️ Vận Khí Hôm Nay</button>
+          <button type="button" class="chip" onclick="App.quickJump('cuudieu')">🕯️ Sao Cửu Diệu &amp; Xông Đất</button>
+          <button type="button" class="chip" onclick="App.quickJump('fivegods')">📚 Từ Điển 5 Thần</button>
+          <button type="button" class="chip" onclick="App.quickJump('tombs')">🏦 Mở Kho Tiền</button>
+          <button type="button" class="chip" onclick="App.quickJump('qimen')">⛩️ Kỳ Môn Xuất Hành</button>
+          <button type="button" class="chip" onclick="App.quickJump('iching')">🪙 Gieo Quẻ Dịch</button>
+          <button type="button" class="chip" onclick="App.quickJump('xuankong')">🧭 Huyền Không Vận 9</button>
+          <button type="button" class="chip" onclick="App.quickJump('western')">♈ Bản Đồ Sao</button>
+          <button type="button" class="chip" onclick="App.quickJump('palmistry')">✋ Xem Chỉ Tay</button>
+          <button type="button" class="chip" onclick="App.quickJump('tarot')">🔮 Bói Bài Tarot</button>
+          <details style="display:inline-flex;align-items:center">
+            <summary class="chip" style="list-style:none;cursor:pointer;background:var(--bg-subtle);color:var(--brand-primary);border-color:var(--border-gold);font-weight:800">
+              ➕ 9 Công Cụ Khác ▼
+            </summary>
+            <div style="display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:6px">
+              <button type="button" class="chip" onclick="App.quickJump('childyear')">👶 Năm Sinh Con Hợp Bố Mẹ</button>
+              <button type="button" class="chip" onclick="App.quickJump('luban')">📏 Thước Lỗ Ban</button>
+              <button type="button" class="chip" onclick="App.quickJump('buildage')">🏡 Tuổi Xây Nhà</button>
+              <button type="button" class="chip" onclick="App.quickJump('simplate')">📱 Sim &amp; Biển Số</button>
+              <button type="button" class="chip" onclick="App.quickJump('numerology')">🔢 Thần Số Học</button>
+              <button type="button" class="chip" onclick="App.quickJump('clock')">⏰ Giờ Kinh Lạc</button>
+              <button type="button" class="chip" onclick="App.quickJump('luckycard')">🪪 Thẻ Hộ Mệnh</button>
+              <button type="button" class="chip" onclick="App.quickJump('family')">👨‍👩‍👧‍👦 Ma Trận Gia Đình</button>
+              <button type="button" class="chip" onclick="App.quickJump('team')">👥 Tương Hợp Nhóm</button>
+            </div>
+          </details>
+        </div>
+        <div class="global-search-results" id="global-search-results" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- 4. THANH ĐIỀU HƯỚNG 8 MỤC CHUYÊN SÂU RÕ RÀNG -->
+    <nav class="main-tabs">
+      <button type="button" class="tab-btn active" data-tab="tab-bazi">
+        🏛️ 1. Bàn Tứ Trụ &amp; Đại Vận
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-bazi-schools">
+        📚 2. Luận 7 Phái Bát Tự
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-tuvi">
+        🌌 3. Tử Vi 12 Cung &amp; 5 Phái
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-synastry">
+        💞 4. Hợp Hôn • Đối Tác • Gia Đình
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-calendar">
+        📅 5. Lưu Nguyệt &amp; Trạch Nhật
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-synthesis">
+        🧭 6. Phong Thủy • Kinh Dịch • Thẻ Hộ Mệnh
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-western">
+        ♈ 7. Chiêm Tinh Phương Tây (Bản Đồ Sao)
+      </button>
+      <button type="button" class="tab-btn" data-tab="tab-palmistry">
+        ✋ 8. Xem Chỉ Tay &amp; Thủ Tướng Học
+      </button>
+    </nav>
+
+    <!-- ====================================================================
+         MỤC 1: BÀN TỨ TRỤ, ĐỒ HÌNH NGŨ HÀNH & ĐẠI TIỂU VẬN
+         ==================================================================== -->
+    <main id="tab-bazi" class="tab-pane active">
+      <!-- BỘ CHỌN CHẾ ĐỘ XEM THÔNG MINH 5 BƯỚC TRONG MỤC TỨ TRỤ BÁT TỰ (ĐỌC TẬP TRUNG, KHÔNG NGỘP CHỮ) -->
+      <div class="section-card" style="padding:12px 16px;margin-bottom:16px;border:1.5px solid var(--border-gold);background:linear-gradient(180deg,#fffdf5 0%,var(--bg-surface) 100%)">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <div style="font-size:0.84rem;font-weight:800;color:var(--brand-primary)">
+            🎛️ Chế Độ Xem Tứ Trụ Thông Minh (Chọn xem toàn bộ hoặc bấm riêng từng Bước để đọc tập trung, không phải cuộn dài):
+          </div>
+          <button type="button" class="chip" onclick="App.switchTab('tab-bazi-schools')" style="border:1px solid var(--border-gold);background:var(--bg-surface);color:var(--brand-primary);cursor:pointer;font-weight:800">
+            📚 Sang Mục 2: Luận 7 Trường Phái Bát Tự ➔
+          </button>
+        </div>
+        <div class="school-selector-bar" id="bazi-master-view-bar" style="margin-bottom:0">
+          <button type="button" class="school-tab-btn active" data-bzstep="all" onclick="App.setBaziStepView('all')">
+            🌟 Xem Toàn Bộ (5 Bước)
+          </button>
+          <button type="button" class="school-tab-btn" data-bzstep="summary" onclick="App.setBaziStepView('summary')">
+            💡 Tóm Tắt 1 Phút (Người Mới)
+          </button>
+          <button type="button" class="school-tab-btn" data-bzstep="step1" onclick="App.setBaziStepView('step1')">
+            📜 Bước 1: Bàn 4 Trụ &amp; 6 Trụ Động
+          </button>
+          <button type="button" class="school-tab-btn" data-bzstep="step2" onclick="App.setBaziStepView('step2')">
+            ⚖️ Bước 2: 1 Dụng Thần &amp; 18 Lĩnh Vực
+          </button>
+          <button type="button" class="school-tab-btn" data-bzstep="step3" onclick="App.setBaziStepView('step3')">
+            💎 Bước 3: 8 Trụ Cột Đời Người
+          </button>
+          <button type="button" class="school-tab-btn" data-bzstep="step4" onclick="App.setBaziStepView('step4')">
+            🚀 Bước 4: 7 Chuyên Đề Thực Chiến
+          </button>
+          <button type="button" class="school-tab-btn" data-bzstep="step5" onclick="App.setBaziStepView('step5')">
+            🌊 Bước 5: Đại Vận 90 Năm &amp; Lưu Niên
+          </button>
+        </div>
+      </div>
+
+      <!-- BẢN TỔNG KẾT TỨ TRỤ 1 PHÚT & CẨM NANG NGƯỜI MỚI NGAY ĐẦU TAB 1 -->
+      <div class="section-card" id="bazi-tab1-summary-card" style="border:2px solid var(--border-gold);background:linear-gradient(180deg,#fffdf7 0%,#ffffff 100%);margin-bottom:20px">
+        <div class="section-header" style="border-bottom:1px solid var(--border-gold);padding-bottom:12px;margin-bottom:14px">
+          <div>
+            <h2 style="font-size:1.15rem;color:var(--brand-primary);display:flex;align-items:center;gap:8px">
+              <span>🌟</span> Tóm Tắt Vận Mệnh Tứ Trụ Trong 1 Phút (Dành Cho Người Mới Bắt Đầu)
+            </h2>
+            <span style="font-size:0.83rem;color:var(--text-muted)">
+              Đúc kết 5 trụ cột quan trọng nhất bằng ngôn ngữ đời thường: Bản Thân • Sự Nghiệp &amp; Dụng Thần • Tiền Bạc • Hôn Nhân • Vận Năm 2026
+            </span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="chip active" style="font-size:0.75rem;background:#15803d;color:#ffffff">💡 Đọc Hiểu Ngay Không Cần Biết Thuật Ngữ</span>
+          </div>
+        </div>
+
+        <div id="bazi-tab1-executive-summary-content"></div>
+
+        <!-- HƯỚNG DẪN ĐỌC BÀN TỨ TRỤ TRONG 30 GIÂY CHO NGƯỜI MỚI -->
+        <details style="margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border-light);cursor:pointer">
+          <summary style="font-weight:800;font-size:0.9rem;color:var(--brand-primary)">
+            📖 Cẩm Nang Cho Người Mới: Cách Đọc Bàn Tứ Trụ (8 Chữ) Trong 30 Giây &amp; Giải Nghĩa Nhanh Thuật Ngữ ▼
+          </summary>
+          <div style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;font-size:0.83rem;line-height:1.55">
+            <div style="padding:10px 12px;border-radius:8px;background:var(--bg-surface);border-left:3.5px solid #b45309">
+              <strong style="color:var(--brand-primary)">1️⃣ Tại sao gọi là "Tứ Trụ Bát Tự"?</strong>
+              <div style="color:var(--text-body);margin-top:3px">Lúc bạn sinh ra có 4 mốc thời gian: <strong>Năm, Tháng, Ngày, Giờ</strong> (gọi là <strong>4 Trụ</strong>). Mỗi trụ gồm 1 chữ ở trên (Thiên Can) và 1 chữ ở dưới (Địa Chi), tổng cộng là <strong>8 Chữ (Bát Tự)</strong>.</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:8px;background:var(--bg-surface);border-left:3.5px solid #15803d">
+              <strong style="color:#15803d">2️⃣ Chữ nào đại diện cho CHÍNH BẠN?</strong>
+              <div style="color:var(--text-body);margin-top:3px">Hãy nhìn vào cột thứ 3 — <strong>Trụ Ngày</strong>: Chữ trên (Thiên Can Ngày) gọi là <strong>Nhật Chủ</strong>, đại diện cho <strong>CHÍNH BẢN THÂN BẠN</strong>. Chữ ngay dưới nó (Địa Chi Ngày) là <strong>Ngôi Nhà Hôn Nhân (Vợ/Chồng)</strong>.</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:8px;background:var(--bg-surface);border-left:3.5px solid #0284c7">
+              <strong style="color:#0284c7">3️⃣ 4 Cột ứng với 4 giai đoạn cuộc đời:</strong>
+              <div style="color:var(--text-body);margin-top:3px">• <strong>Trụ Năm:</strong> 1–16 tuổi (Ông bà, tuổi thơ)<br>• <strong>Trụ Tháng:</strong> 17–32 tuổi (Cha mẹ, sự nghiệp)<br>• <strong>Trụ Ngày:</strong> 33–48 tuổi (Bản thân &amp; Bạn đời)<br>• <strong>Trụ Giờ:</strong> 49+ tuổi (Con cái &amp; Tuổi già)</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:8px;background:var(--bg-surface);border-left:3.5px solid #7e22ce">
+              <strong style="color:#7e22ce">4️⃣ "Dụng Thần" là gì mà quan trọng nhất?</strong>
+              <div style="color:var(--text-body);margin-top:3px"><strong>Dụng Thần</strong> là Ngũ Hành đóng vai trò "vị thuốc bổ" giúp cân bằng lá số của bạn. Chọn nghề nghiệp, màu sắc, hướng ngồi hoặc năm đầu tư trùng với Dụng Thần sẽ giúp bạn gặp nhiều may mắn nhất!</div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- BƯỚC 1: BẢNG TỨ TRỤ BÁT TỰ & GIẢI MÃ TRỰC QUAN 4 TRỤ CUỘC ĐỜI -->
+      <div class="section-card" id="bazi-step-1">
+        <div class="section-header">
+          <h2>📜 Bước 1: Bàn Lá Số Tứ Trụ Bát Tự (Năm • Tháng • Ngày • Giờ) &amp; Giải Mã 4 Giai Đoạn Đời Người</h2>
+          <span style="font-size:0.8rem;color:var(--text-muted)">💡 Nhấn vào chữ Thập Thần hoặc Thần Sát bất kỳ để xem giải nghĩa</span>
+        </div>
+
+        <div class="bazi-table-wrap">
+          <table class="bazi-table">
+            <thead>
+              <tr>
+                <th>Hạng Mục<span>Ý nghĩa từng dòng</span></th>
+                <th>🌱 Trụ Năm (Niên Trụ)<span>Ông Bà • Gốc Rễ (1–16 tuổi)</span></th>
+                <th>🌿 Trụ Tháng (Nguyệt Lệnh)<span>Cha Mẹ • Sự Nghiệp (17–32 tuổi)</span></th>
+                <th>👤 Trụ Ngày (Nhật Nguyên)<span>BẢN THÂN • Hôn Nhân (33–48 tuổi)</span></th>
+                <th>🍎 Trụ Giờ (Thời Trụ)<span>Con Cái • Hậu Vận (49+ tuổi)</span></th>
+              </tr>
+            </thead>
+            <tbody id="bazi-matrix-body"></tbody>
+          </table>
+        </div>
+
+        <div id="bazi-extra-info"></div>
+        <div style="margin-top:12px;display:flex;justify-content:flex-end">
+          <button type="button" class="btn" id="btn-toggle-star-radar" style="font-size:0.8rem">
+            🌌 Mở Đồ Hình Vòng Tròn Thần Sát Bát Tự (25+ Sao)
+          </button>
+        </div>
+        <div id="bazi-star-radar-wrap" style="display:none;margin-top:14px"></div>
+        <div id="bazi-four-pillars-story" style="margin-top:18px"></div>
+      </div>
+
+      <!-- BƯỚC 2: CÂN ĐONG VƯỢNG SUY & ĐỊNH CHUẨN 1 DỤNG THẦN - 1 HỶ THẦN DUY NHẤT -->
+      <div class="section-card" id="bazi-step-2">
+        <div class="section-header">
+          <h2>⚖️ Bước 2: Cân Bằng Ngũ Hành, Vượng Suy &amp; Định Chuẩn Ngũ Thần (1 Dụng Thần • 1 Hỷ Thần Duy Nhất)</h2>
+          <span style="font-size:0.8rem;color:var(--brand-primary);font-weight:700">Mỗi Thần ứng với đúng 1 Hành duy nhất • Không trùng lặp</span>
+        </div>
+
+        <div class="two-col-grid">
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg-subtle);border-radius:12px;padding:16px;border:1px solid var(--border-light)">
+            <svg id="bazi-radar-svg" viewBox="0 0 310 290" style="width:100%;max-width:310px;height:auto"></svg>
+            <div style="font-size:0.78rem;color:var(--text-muted);text-align:center;margin-top:6px">
+              Đồ hình Ngũ Hành đã tính trọng số Nguyệt Lệnh
+            </div>
+          </div>
+
+          <div id="bazi-strength-details"></div>
+        </div>
+
+        <div id="bazi-five-gods-cards" style="margin-top:18px"></div>
+        <div id="bazi-five-gods-encyclopedia" style="margin-top:20px"></div>
+      </div>
+
+      <!-- BƯỚC 3: LUẬN GIẢI CHUYÊN SÂU 8 PHƯƠNG DIỆN ĐỜI SỐNG THEO TỨ TRỤ BÁT TỰ -->
+      <div class="section-card" id="bazi-step-3">
+        <div class="section-header">
+          <h2>💎 Bước 3: Luận Giải Tứ Trụ Bát Tự Chuyên Sâu &amp; Dễ Hiểu (8 Trụ Cột Đời Người)</h2>
+          <span style="font-size:0.8rem;color:var(--text-muted)">Chọn từng lĩnh vực hoặc bấm "Xem Tất Cả 8 Lĩnh Vực" để đọc mạch lạc</span>
+        </div>
+
+        <div class="school-selector-bar" id="bazi-domain-filter"></div>
+        <div id="bazi-master-domains"></div>
+      </div>
+
+      <!-- BƯỚC 4: HỆ THỐNG 7 CHUYÊN ĐỀ GIẢI MÃ BÁT TỰ ĐỈNH CAO & THỰC CHIẾN -->
+      <div class="section-card" id="bazi-step-4">
+        <div class="section-header">
+          <h2>🚀 Bước 4: Hệ Thống 7 Chuyên Đề Giải Mã Bát Tự Đỉnh Cao &amp; Thực Chiến (Chuyên Sâu • Trực Quan • Dễ Hiểu)</h2>
+          <span style="font-size:0.8rem;color:var(--brand-primary);font-weight:700">Thập Thần • Tứ Mộ Khố • Thông Quan • Lục Thân • 6 Mô Hình Làm Giàu • Đông Y • Năm Bước Ngoặt</span>
+        </div>
+
+        <div class="school-selector-bar" id="bazi-adv7-filter"></div>
+        <div id="bazi-adv7-content"></div>
+      </div>
+
+      <!-- BƯỚC 5: CHU KỲ ĐẠI VẬN 90 NĂM & LƯU NIÊN TIỂU VẬN -->
+      <div class="section-card" id="bazi-step-5">
+        <div class="section-header">
+          <h2>🌊 Bước 5: Chu Kỳ Đại Vận 90 Năm &amp; Luận Giải Chi Tiết Tiểu Vận Lưu Niên</h2>
+          <span id="daivan-meta" style="font-size:0.84rem;color:var(--brand-primary);font-weight:700"></span>
+        </div>
+
+        <div style="font-size:0.83rem;color:var(--text-muted);margin-bottom:8px">
+          👉 <strong>Chọn Đại Vận 10 năm:</strong> Mỗi ô hiển thị rõ Can Chi, Thập Thần và mức độ đắc <strong>Dụng Thần / Hỷ Thần</strong>:
+        </div>
+        <div class="daivan-grid" id="daivan-grid"></div>
+
+        <div style="font-size:0.83rem;color:var(--text-muted);margin-bottom:8px">
+          👉 <strong>Chọn năm Lưu Niên / Tiểu Vận</strong> trong Đại Vận đó để xem luận giải chi tiết bên dưới:
+        </div>
+        <div class="luunien-grid" id="luunien-grid"></div>
+
+        <div id="daivan-deep-analysis" style="margin-top:18px"></div>
+      </div>
+    </main>
+
+    <!-- ====================================================================
+         MỤC 2: LUẬN GIẢI CHUYÊN SÂU & HỢP THAM 7 TRƯỜNG PHÁI BÁT TỰ
+         ==================================================================== -->
+    <section id="tab-bazi-schools" class="tab-pane">
+      <!-- BỘ CHỌN CHẾ ĐỘ XEM THÔNG MINH TRONG MỤC 7 TRƯỜNG PHÁI BÁT TỰ -->
+      <div class="section-card" style="padding:12px 16px;margin-bottom:16px;border:1.5px solid var(--border-gold);background:linear-gradient(180deg,#fffdf5 0%,var(--bg-surface) 100%)">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <div style="font-size:0.84rem;font-weight:800;color:var(--brand-primary)">
+            🎛️ Chế Độ Xem 7 Trường Phái Bát Tự (Chọn xem toàn bộ hoặc bấm riêng từng phần để đối chiếu rõ ràng):
+          </div>
+          <button type="button" class="chip" onclick="App.switchTab('tab-bazi')" style="border:1px solid var(--border-gold);background:var(--bg-surface);color:var(--brand-primary);cursor:pointer;font-weight:800">
+            ⬅️ Quay Lại Mục 1: Bàn Tứ Trụ &amp; Đại Vận
+          </button>
+        </div>
+        <div class="school-selector-bar" id="bazi-schools-master-view-bar" style="margin-bottom:0">
+          <button type="button" class="school-tab-btn active" data-bzsview="all" onclick="App.setBaziSchoolsStepView('all')">
+            🌟 Xem Toàn Bộ
+          </button>
+          <button type="button" class="school-tab-btn" data-bzsview="consensus" onclick="App.setBaziSchoolsStepView('consensus')">
+            ⚖️ 1. Bảng Hợp Tham &amp; Đồng Thuận 7 Phái
+          </button>
+          <button type="button" class="school-tab-btn" data-bzsview="schools" onclick="App.setBaziSchoolsStepView('schools')">
+            📚 2. Đi Sâu Từng Trường Phái (7 Phái)
+          </button>
+          <button type="button" class="school-tab-btn" data-bzsview="dict" onclick="App.setBaziSchoolsStepView('dict')">
+            📖 3. Tra Nhanh 10 Thuật Ngữ Bát Tự
+          </button>
+        </div>
+      </div>
+
+      <!-- BẢNG HỢP THAM & ĐỒNG THUẬN 7 TRƯỜNG PHÁI BÁT TỰ (KHÔNG TRÙNG LẶP VỚI TAB 1) -->
+      <div class="section-card" id="bazi-summary-card" style="border:2px solid var(--border-gold);background:linear-gradient(180deg,#fffdf7 0%,#ffffff 100%);box-shadow:0 4px 16px rgba(180,83,9,0.08);margin-bottom:20px">
+        <div class="section-header" style="border-bottom:1px solid var(--border-gold);padding-bottom:12px;margin-bottom:14px">
+          <div>
+            <h2 style="font-size:1.15rem;color:var(--brand-primary);display:flex;align-items:center;gap:8px">
+              <span>⚖️</span> Bảng Hợp Tham &amp; Đồng Thuận 7 Trường Phái Bát Tự (Hiểu Ngay Khi Nào Dùng Phái Nào)
+            </h2>
+            <span style="font-size:0.83rem;color:var(--text-muted)">
+              Giải đáp thắc mắc lớn nhất của người xem: "Tại sao mỗi phái chọn Dụng Thần một kiểu? Cuối cùng tôi nên nghe phái nào và Ngũ Hành Giao Thoa Vàng của tôi là gì?"
+            </span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="chip active" style="font-size:0.75rem;background:#15803d;color:#ffffff">💡 Đọc Bảng Này Trước Tiên</span>
+          </div>
+        </div>
+
+        <div id="bazi-executive-summary-content"></div>
+      </div>
+
+      <!-- TRA NHANH 10 THUẬT NGỮ BÁT TỰ & THẬP THẦN TRONG 1 CÂU -->
+      <div class="section-card" id="bazi-dict-card" style="margin-bottom:20px">
+        <details style="cursor:pointer">
+          <summary style="font-weight:800;font-size:0.95rem;color:var(--brand-primary);padding:4px 0">
+            📖 Tra Nhanh 10 Thuật Ngữ Bát Tự &amp; Thập Thần (Nhấn Để Mở Bảng Giải Nghĩa Trong 1 Câu) ▼
+          </summary>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:14px">
+            <div style="padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--border-light)">
+              <strong style="color:var(--brand-primary)">1. Thân Vượng / Thân Nhược:</strong>
+              <div style="font-size:0.83rem;color:var(--text-body);margin-top:3px">"Thân" là nội lực bản thân. Thân vượng gánh được việc lớn; Thân nhược cần hợp tác và dùng chuyên môn sâu.</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0">
+              <strong style="color:#15803d">2. Dụng Thần &amp; Hỷ Thần:</strong>
+              <div style="font-size:0.83rem;color:var(--text-body);margin-top:3px">"Vị thuốc bổ" cân bằng lá số. Làm nghề, chọn màu sắc, hướng nhà theo Dụng/Hỷ sẽ thuận buồm xuôi gió.</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca">
+              <strong style="color:#dc2626">3. Kỵ Thần &amp; Cừu Thần:</strong>
+              <div style="font-size:0.83rem;color:var(--text-body);margin-top:3px">Năng lượng dư thừa gây mất cân bằng. Cần tiết chế và tránh đầu tư mạo hiểm khi gặp năm Kỵ thần.</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe">
+              <strong style="color:#1d4ed8">4. Chính Tài &amp; Thiên Tài:</strong>
+              <div style="font-size:0.83rem;color:var(--text-body);margin-top:3px">Chính Tài là tiền lương/thu nhập ổn định; Thiên Tài là tiền đầu tư, kinh doanh, cơ hội đột phá.</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa">
+              <strong style="color:#c2410c">5. Chính Quan &amp; Thất Sát:</strong>
+              <div style="font-size:0.83rem;color:var(--text-body);margin-top:3px">Chính Quan là danh tiếng, quản trị chuẩn mực; Thất Sát là bản lĩnh quyết đoán, tiên phong mạo hiểm.</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:10px;background:#faf5ff;border:1px solid #e9d5ff">
+              <strong style="color:#7e22ce">6. Chính Ấn &amp; Thiên Ấn:</strong>
+              <div style="font-size:0.83rem;color:var(--text-body);margin-top:3px">Chính Ấn là học vấn, bằng cấp, quý nhân; Thiên Ấn là tư duy chiến lược, công nghệ cao, trực giác.</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0">
+              <strong style="color:#0f766e">7. Thực Thần &amp; Thương Quan:</strong>
+              <div style="font-size:0.83rem;color:var(--text-body);margin-top:3px">Năng khiếu bộc lộ và sáng tạo. Thực Thần đôn hậu, tài hoa bền bỉ; Thương Quan sắc bén, đột phá.</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:10px;background:#fefce8;border:1px solid #fde047">
+              <strong style="color:#ca8a04">8. Tỷ Kiên &amp; Kiếp Tài:</strong>
+              <div style="font-size:0.83rem;color:var(--text-body);margin-top:3px">Bạn bè, anh em, đồng nghiệp. Tỷ Kiên đồng lòng hỗ trợ; Kiếp Tài cạnh tranh sòng phẳng hoặc chia sẻ vốn.</div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="section-card" id="bazi-schools-filter-anchor">
+        <div class="section-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div>
+            <h2>📚 Luận Giải Chuyên Sâu 7 Trường Phái Bát Tự (Kèm Bảng Chẩn Đoán Kỹ Thuật Đặc Trưng &amp; 6 Phương Diện Đời Sống)</h2>
+            <span style="font-size:0.8rem;color:var(--text-muted)">Chọn từng trường phái bên dưới hoặc xem tất cả cùng lúc để đối chiếu đa góc nhìn</span>
+          </div>
+          <button type="button" class="btn btn-secondary" style="font-size:0.78rem;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:700" onclick="App.toggleAllBaziSchoolsSections()" id="btn-toggle-all-bazi-schools">
+            📖 Mở Rộng Tất Cả Mục Chi Tiết ▼
+          </button>
+        </div>
+
+        <div class="school-selector-bar" id="bazi-school-filter"></div>
+        <div id="bazi-schools-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MỤC 3: LÁ SỐ TỬ VI 12 CUNG, 8 CHUYÊN ĐỀ ĐỈNH CAO & 4 TRƯỜNG PHÁI
+         ==================================================================== -->
+    <section id="tab-tuvi" class="tab-pane">
+      <!-- BỘ CHỌN CHẾ ĐỘ XEM THÔNG MINH 4 BƯỚC TRONG MỤC TỬ VI ĐẨU SỐ -->
+      <div class="section-card" style="padding:12px 16px;margin-bottom:16px;border:1.5px solid var(--border-gold);background:linear-gradient(180deg,#fffdf5 0%,var(--bg-surface) 100%)">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <div style="font-size:0.84rem;font-weight:800;color:var(--brand-primary)">
+            🎛️ Chế Độ Xem Tử Vi Thông Minh (Chọn xem toàn bộ hoặc bấm riêng từng Bước để tập trung tra cứu):
+          </div>
+          <span style="font-size:0.76rem;color:var(--text-muted)">💡 Click trực tiếp vào bất kỳ ô Cung nào trên Bàn 12 Cung để xem chi tiết</span>
+        </div>
+        <div class="school-selector-bar" id="tuvi-master-view-bar" style="margin-bottom:0">
+          <button type="button" class="school-tab-btn active" data-tvstep="all" onclick="App.setTuViStepView('all')">
+            🌟 Xem Toàn Bộ (4 Bước)
+          </button>
+          <button type="button" class="school-tab-btn" data-tvstep="summary" onclick="App.setTuViStepView('summary')">
+            💡 Tóm Tắt 1 Phút (Người Mới)
+          </button>
+          <button type="button" class="school-tab-btn" data-tvstep="step1" onclick="App.setTuViStepView('step1')">
+            🌌 Bước 1: Bàn 12 Cung Động &amp; Tuần/Triệt
+          </button>
+          <button type="button" class="school-tab-btn" data-tvstep="step2" onclick="App.setTuViStepView('step2')">
+            🔍 Bước 2: Xếp Hạng &amp; Chi Tiết 12 Cung
+          </button>
+          <button type="button" class="school-tab-btn" data-tvstep="step3" onclick="App.setTuViStepView('step3')">
+            🚀 Bước 3: 17 Chuyên Đề Thực Chiến
+          </button>
+          <button type="button" class="school-tab-btn" data-tvstep="step4" onclick="App.setTuViStepView('step4')">
+            🏛️ Bước 4: Đồng Thuận 5 Phái Tử Vi
+          </button>
+        </div>
+      </div>
+
+      <!-- BẢN TỔNG LUẬN VẬN MỆNH TỬ VI TRONG 1 PHÚT (BÌNH DÂN, DỄ HIỂU NHẤT) -->
+      <div class="section-card" id="tuvi-summary-card" style="border:2px solid var(--border-gold);background:linear-gradient(180deg,#fffdf7 0%,#ffffff 100%);box-shadow:0 4px 16px rgba(180,83,9,0.08);margin-bottom:20px">
+        <div class="section-header" style="border-bottom:1px solid var(--border-gold);padding-bottom:12px;margin-bottom:14px">
+          <div>
+            <h2 style="font-size:1.15rem;color:var(--brand-primary);display:flex;align-items:center;gap:8px">
+              <span>🌟</span> Bức Tranh Toàn Cảnh Vận Mệnh Tử Vi Trong 1 Phút (Đọc Hiểu Ngay)
+            </h2>
+            <span style="font-size:0.83rem;color:var(--text-muted)">
+              Không thuật ngữ khó hiểu — Đúc kết trực diện 5 trụ cột: Con Người • Sự Nghiệp • Tiền Tài • Hôn Nhân • Thời Vận Hiện Tại
+            </span>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="chip active" style="font-size:0.75rem;background:#15803d;color:#ffffff">💡 Khuyên Dùng Cho Người Mới</span>
+          </div>
+        </div>
+        <div id="tuvi-executive-summary-content"></div>
+      </div>
+
+      <div class="section-card" id="tuvi-step-1">
+        <div class="section-header">
+          <h2>🌌 Bước 1: Bàn Lá Số Tử Vi Đẩu Số 12 Cung Động &amp; Đường Bắn Phi Tinh Tứ Hóa</h2>
+          <span style="font-size:0.8rem;color:var(--text-muted)">
+            Độ sáng sao: <strong>(M)</strong> Miếu • <strong>(V)</strong> Vượng • <strong>(Đ)</strong> Đắc • <strong>(B)</strong> Bình • <strong>(H)</strong> Hãm
+          </span>
+        </div>
+
+        <!-- CẨM NANG 3 BƯỚC ĐỌC BÀN TỬ VI TRONG 30 GIÂY & BẢNG TRA NHANH 10 THUẬT NGỮ (GOM GỌN ĐỂ BÀN 12 CUNG HIỆN NGAY) -->
+        <details style="margin-bottom:12px;background:var(--bg-subtle);border:1px solid var(--border-gold);border-radius:10px;padding:10px 14px">
+          <summary style="font-size:0.85rem;font-weight:800;color:var(--brand-primary);cursor:pointer;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+            <span>📖 Cẩm Nang Cho Người Mới: 3 Bước Đọc Bàn Tử Vi Trong 30 Giây &amp; Từ Điển 10 Thuật Ngữ Cốt Lõi (Nhấn để mở) ▼</span>
+            <span class="chip" style="font-size:0.72rem;background:#ffffff">Không sợ rối chữ</span>
+          </summary>
+          <div style="margin-top:10px">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-bottom:10px;font-size:0.8rem;line-height:1.5">
+              <div style="padding:8px 12px;border-radius:8px;background:#fffbeb;border-left:3.5px solid #b45309">
+                <strong style="color:#b45309">1️⃣ Nhìn 12 Ô Cung &amp; Dòng Sao Lớn Trên Cùng:</strong>
+                <div style="color:var(--text-body)">Mỗi ô đại diện cho 1 lĩnh vực đời sống. Dòng chữ to trên cùng là <strong>Chính Tinh</strong> kèm độ sáng: <strong>(M) Miếu / (V) Vượng</strong> = Rất tốt • <strong>(H) Hãm</strong> = Cần rèn luyện.</div>
+              </div>
+              <div style="padding:8px 12px;border-radius:8px;background:#f0fdf4;border-left:3.5px solid #15803d">
+                <strong style="color:#15803d">2️⃣ Nhìn 2 Cột Sao Nhỏ (Trái = Tốt • Phải = Thử Thách):</strong>
+                <div style="color:var(--text-body)">Cột bên trái ô cung là các <strong>Cát Tinh (Sao tốt trợ lực)</strong>; cột bên phải là <strong>Sát/Hung Tinh (Sao thử thách cần vượt qua)</strong>.</div>
+              </div>
+              <div style="padding:8px 12px;border-radius:8px;background:#eff6ff;border-left:3.5px solid #0284c7">
+                <strong style="color:#0284c7">3️⃣ Nhìn 4 Đường Mũi Tên Màu Bắn Đi (Phi Tinh):</strong>
+                <div style="color:var(--text-body)"><strong style="color:#15803d">Xanh lá (Lộc)</strong> = Tiền tài • <strong style="color:#b45309">Vàng (Quyền)</strong> = Quyền lực • <strong style="color:#0284c7">Xanh dương (Khoa)</strong> = Quý nhân • <strong style="color:#dc2626">Đỏ (Kỵ)</strong> = Nơi cần cẩn trọng.</div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;font-size:0.81rem;color:var(--text-body);line-height:1.5">
+              <div style="padding:6px 10px;background:#ffffff;border-radius:6px;border:1px solid var(--border-light)">
+                <strong>🏛️ Cung Mệnh:</strong> Bộ gen tính cách, khí chất và tiềm năng thiên bẩm cả đời của bạn.
+              </div>
+              <div style="padding:6px 10px;background:#ffffff;border-radius:6px;border:1px solid var(--border-light)">
+                <strong>🌱 Cung Thân:</strong> Nơi đặt trọng tâm hành động và đích đến hậu vận từ sau tuổi 30-35 trở đi.
+              </div>
+              <div style="padding:6px 10px;background:#ffffff;border-radius:6px;border:1px solid var(--border-light)">
+                <strong>👑 14 Chính Tinh:</strong> Các ngôi sao lớn đóng vai trò "Vị Tướng Chỉ Huy" chi phối toàn bộ cung đó.
+              </div>
+              <div style="padding:6px 10px;background:#ffffff;border-radius:6px;border:1px solid var(--border-light)">
+                <strong>💰 Hóa Lộc:</strong> Nguồn tiền tài, niềm vui, duyên kinh doanh và cơ hội may mắn tự tìm đến.
+              </div>
+              <div style="padding:6px 10px;background:#ffffff;border-radius:6px;border:1px solid var(--border-light)">
+                <strong>👑 Hóa Quyền:</strong> Trách nhiệm lớn, quyền chỉ huy, sự quyết đoán và uy tín lãnh đạo.
+              </div>
+              <div style="padding:6px 10px;background:#ffffff;border-radius:6px;border:1px solid var(--border-light)">
+                <strong>🎓 Hóa Khoa:</strong> Bằng cấp, học vấn, danh tiếng đàng hoàng và quý nhân che chở khi gặp nạn.
+              </div>
+              <div style="padding:6px 10px;background:#ffffff;border-radius:6px;border:1px solid var(--border-light)">
+                <strong>⚠️ Hóa Kỵ:</strong> Nơi bạn dễ trăn trở lo lắng; cần cẩn thận hợp đồng, giấy tờ và kiềm chế cảm xúc.
+              </div>
+              <div style="padding:6px 10px;background:#ffffff;border-radius:6px;border:1px solid var(--border-light)">
+                <strong>🌊 Đại Hạn (10 năm):</strong> Chu kỳ 10 năm chuyển cung một lần, cho biết thập kỷ này nên tiến hay thủ.
+              </div>
+              <div style="padding:6px 10px;background:#ffffff;border-radius:6px;border:1px solid var(--border-light)">
+                <strong>🎯 Lưu Niên:</strong> Vận may rủi và sự kiện thực tế diễn ra trong riêng năm nay (như năm 2026).
+              </div>
+              <div style="padding:6px 10px;background:#ffffff;border-radius:6px;border:1px solid var(--border-light)">
+                <strong>✨ Vô Chính Diệu:</strong> Cung không có chính tinh lớn; giống như công ty thuê quản lý ngoài, tính rất linh hoạt.
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- TÍNH NĂNG 1: BỘ ĐIỀU KHIỂN THỜI GIAN ĐỘNG TRÊN BÀN LÁ SỐ 12 CUNG (ĐẠI HẠN 10 NĂM & NĂM LƯU NIÊN) -->
+        <div id="tuvi-dynamic-time-bar" style="margin-bottom:14px"></div>
+
+        <div class="tuvi-board-container">
+          <div class="tuvi-board" id="tuvi-board"></div>
+        </div>
+
+        <!-- TÍNH NĂNG 2: HỘP CHẨN ĐOÁN CHUYÊN SÂU TUẦN TRUNG KHÔNG VONG & TRIỆT LỘ KHÔNG VONG -->
+        <div id="tuvi-tuan-triet-box" style="margin-top:18px"></div>
+      </div>
+
+      <div class="section-card" id="palace-detail-section">
+        <div class="section-header" id="tuvi-step-2" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div>
+            <h2>🔍 Bước 2: Bảng Xếp Hạng Sức Mạnh &amp; Luận Giải Chuyên Sâu 12 Cung Tử Vi (6 Tầng / Cung)</h2>
+            <span style="font-size:0.8rem;color:var(--text-muted)">💡 Click vào thanh xếp hạng, ô cung trên bàn Tử Vi hoặc nút bên dưới để khám phá từng cung</span>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-toggle-all-palace-layers" onclick="App.toggleAllPalaceLayers()" style="font-size:0.78rem;padding:6px 12px;border-radius:8px;cursor:pointer">
+            📂 Bung Toàn Bộ 6 Tầng Học Thuật
+          </button>
+        </div>
+
+        <!-- TÍNH NĂNG 3: BẢNG XẾP HẠNG SỨC MẠNH 12 CUNG (12-PALACE POWER RANKING & RADAR BAR) -->
+        <div id="tuvi-12palaces-ranking-box" style="margin-bottom:16px"></div>
+
+        <div class="school-selector-bar" id="tuvi-palace-filter"></div>
+        <div id="tuvi-12palaces-detail"></div>
+      </div>
+
+      <!-- BƯỚC 3: HỆ THỐNG 17 CHUYÊN ĐỀ GIẢI MÃ TỬ VI ĐẨU SỐ ĐỈNH CAO & THỰC CHIẾN -->
+      <div class="section-card" id="tuvi-step-3">
+        <div class="section-header">
+          <h2>🚀 Bước 3: Hệ Thống 17 Chuyên Đề Giải Mã Tử Vi Đỉnh Cao &amp; Thực Chiến (Phân Nhóm Rõ Ràng • Dễ Đọc)</h2>
+          <span style="font-size:0.8rem;color:var(--brand-primary);font-weight:700">Chia thành 4 nhóm chủ đề trực quan: Mật Mã Tứ Hóa • Tài Chính &amp; Điền Sản • Vận Hạn Thời Gian • Nhân Duyên &amp; Sức Khỏe</span>
+        </div>
+
+        <div id="tuvi-adv8-category-bar" style="margin-bottom:10px"></div>
+        <div class="school-selector-bar" id="tuvi-adv8-filter"></div>
+        <div id="tuvi-adv8-content"></div>
+      </div>
+
+      <div class="section-card" id="tuvi-step-4">
+        <div class="section-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div>
+            <h2>🏛️ Bước 4: Bảng Hợp Tham Đồng Thuận &amp; Luận Giải 5 Trường Phái Tử Vi Lớn</h2>
+            <span style="font-size:0.8rem;color:var(--text-muted)">Nam Phái Tam Hợp • Cụ Thiên Lương (Thái Tuế) • Bắc Phái Khâm Thiên Môn (Phi Tinh) • Trung Châu (60 Tinh Hệ) • Tử Vi Phong Thủy Không Gian</span>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-toggle-all-tuvi-schools" onclick="App.toggleAllTuViSchoolsSections()" style="font-size:0.78rem;padding:6px 12px;border-radius:8px;cursor:pointer">
+            📂 Thu Gọn / Mở Rộng Chi Tiết 5 Phái
+          </button>
+        </div>
+
+        <!-- TÍNH NĂNG 5: BẢNG HỢP THAM ĐỒNG THUẬN 5 TRƯỜNG PHÁI TỬ VI -->
+        <div id="tuvi-schools-consensus-box" style="margin-bottom:18px"></div>
+
+        <div class="school-selector-bar" id="tuvi-school-filter"></div>
+        <div id="tuvi-schools-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MỤC 4: HỢP HÔN • ĐỐI TÁC KINH DOANH • MA TRẬN TỦ HỒ SƠ GIA ĐÌNH
+         ==================================================================== -->
+    <section id="tab-synastry" class="tab-pane">
+      <div class="section-card">
+        <div class="section-header">
+          <h2>💞 Phân Tích Hợp Hôn Tình Duyên • Đối Tác Làm Ăn • Ma Trận Ngũ Hành Gia Đình</h2>
+          <span style="font-size:0.8rem;color:var(--text-muted)">Chọn chế độ xem tương hợp bên dưới (Vợ Chồng • Cổ Đông • Cả Gia Đình)</span>
+        </div>
+
+        <div class="school-selector-bar" id="synastry-subtab-bar" style="margin-bottom:16px">
+          <button type="button" class="school-tab-btn active" data-synmode="marriage">💍 1. Hợp Hôn Vợ Chồng / Tình Duyên</button>
+          <button type="button" class="school-tab-btn" data-synmode="business">🤝 2. Đọ Lá Số Đối Tác Làm Ăn (CEO • CFO • CMO)</button>
+          <button type="button" class="school-tab-btn" data-synmode="childyear">👶 3. Xem Năm Sinh Con Hợp Tuổi Bố Mẹ (2026–2032)</button>
+          <button type="button" class="school-tab-btn" data-synmode="family">👨‍👩‍👧‍👦 4. Ma Trận Ngũ Hành Tủ Hồ Sơ Gia Đình</button>
+          <button type="button" class="school-tab-btn" data-synmode="team">👥 5. Tương Hợp Nhóm Bạn Bè / Đội Ngũ (Team Synergy)</button>
+        </div>
+
+        <div id="synastry-dual-form-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;background:var(--bg-subtle);padding:8px 12px;border-radius:10px;border:1px solid var(--border-light)">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span style="font-size:0.82rem;font-weight:700;color:var(--brand-primary)">👤 Thông tin Người Thứ 2 (Phối Ngẫu / Cộng Sự):</span>
+              <button type="button" class="btn" style="padding:3px 9px;font-size:0.74rem;font-weight:700" onclick="App.swapSynastryRoles()" title="Đổi chiều Người Thứ 1 và Người Thứ 2 để đối chiếu góc nhìn">
+                🔄 Đổi Chiều Người 1 ↔ Người 2
+              </button>
+              <button type="button" class="btn" style="padding:3px 9px;font-size:0.74rem" onclick="App.loadSynastrySample('marriage')">
+                💍 Mẫu Vợ Chồng
+              </button>
+              <button type="button" class="btn" style="padding:3px 9px;font-size:0.74rem" onclick="App.loadSynastrySample('business')">
+                💼 Mẫu Cổ Đông
+              </button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-size:0.78rem;color:var(--text-muted)">Chọn nhanh từ Tủ Hồ Sơ:</span>
+              <select id="syn-vault-pick" class="form-control" style="padding:4px 8px;font-size:0.8rem;min-width:190px">
+                <option value="">-- Nhập tay hoặc chọn hồ sơ --</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-top:0;padding-top:0;border-top:none;margin-bottom:18px">
+            <div class="form-group">
+              <label for="syn-name">Họ Tên Người Thứ 2</label>
+              <input type="text" id="syn-name" class="form-control" value="Trần Ngọc Lan" />
+            </div>
+            <div class="form-group">
+              <label for="syn-gender">Giới Tính Người Thứ 2</label>
+              <select id="syn-gender" class="form-control">
+                <option value="female" selected>Nữ Mệnh (Khôn Tạo)</option>
+                <option value="male">Nam Mệnh (Càn Tạo)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="syn-date">Ngày Sinh (Dương Lịch)</label>
+              <input type="date" id="syn-date" class="form-control" value="1990-10-24" />
+            </div>
+            <div class="form-group">
+              <label for="syn-time">Giờ Sinh</label>
+              <input type="time" id="syn-time" class="form-control" value="15:15" />
+            </div>
+            <div class="form-group">
+              <label for="syn-mode">Mục Đích Xem Tương Hợp</label>
+              <select id="syn-mode" class="form-control">
+                <option value="marriage">💍 Hợp Hôn Vợ Chồng / Tình Duyên</option>
+                <option value="business">🤝 Hợp Tác Kinh Doanh / Cổ Đông</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>&nbsp;</label>
+              <button type="button" class="btn btn-primary" id="btn-run-synastry" style="width:100%;justify-content:center">
+                💞 Phân Tích Độ Hợp 2 Lá Số
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="synastry-result"></div>
+        <div id="child-birth-year-result" style="display:none"></div>
+        <div id="family-matrix-result" style="display:none"></div>
+        <div id="team-synergy-result" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MỤC 5: LỊCH VẬN KHÍ 12 THÁNG & COI NGÀY GIỜ TÁCH BIỆT 2 PHƯƠNG PHÁP (BÁT TỰ & TỬ VI)
+         ==================================================================== -->
+    <section id="tab-calendar" class="tab-pane">
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <h2>📅 Xem Tháng Lưu Nguyệt &amp; Trạch Nhật Coi Ngày Giờ Tốt (Tứ Trụ Bát Tự × Tử Vi Đẩu Số × 12 Trực Hoàng Đạo)</h2>
+            <span style="font-size:0.8rem;color:var(--text-muted)">Đồng bộ tự động theo từng tháng • Có Tờ Lịch 30 Ngày, Thẩm Định Ngày Giờ Tự Chọn &amp; Lọc Ngày Hoàng Kim Song Hợp</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <select id="cal-target-year" class="form-control" style="padding:6px 10px;font-size:0.84rem">
+              <option value="2025">Năm 2025 (Ất Tỵ)</option>
+              <option value="2026" selected>Năm 2026 (Bính Ngọ)</option>
+              <option value="2027">Năm 2027 (Đinh Mùi)</option>
+              <option value="2028">Năm 2028 (Mậu Thân)</option>
+              <option value="2029">Năm 2029 (Kỷ Dậu)</option>
+              <option value="2030">Năm 2030 (Canh Tuất)</option>
+              <option value="2031">Năm 2031 (Tân Hợi)</option>
+              <option value="2032">Năm 2032 (Nhâm Tý)</option>
+            </select>
+            <select id="cal-purpose" class="form-control" style="padding:6px 10px;font-size:0.84rem">
+              <option value="wealth" selected>💰 1. Cầu Tài • Khai Trương • Ký Hợp Đồng • Đầu Tư</option>
+              <option value="career">🏛️ 2. Cầu Quan • Nhận Chức • Phỏng Vấn • Thi Cử</option>
+              <option value="marriage">💞 3. Cầu Hôn Nhân • Cưới Hỏi • Đính Hôn • Hẹn Hò</option>
+              <option value="property">🏠 4. Mua Nhà Đất • Động Thổ • Nhập Trạch • Sửa Chữa</option>
+              <option value="travel">✈️ 5. Xuất Hành Đi Xa • Mở Thị Trường • Định Cư</option>
+              <option value="vehicle">🚗 6. Mua Xe • Nhận Bàn Giao Tài Sản Lớn</option>
+              <option value="medical">🏥 7. Khám Chữa Bệnh • Phẫu Thuật • Dưỡng Sinh</option>
+              <option value="negotiate">🤝 8. Hòa Giải • Thương Thảo • Thu Hồi Công Nợ</option>
+            </select>
+            <button type="button" class="btn" style="padding:6px 10px;font-size:0.8rem;font-weight:700" onclick="App.jumpToCurrentCalendarMonth()">
+              📍 Tháng Hiện Tại
+            </button>
+          </div>
+        </div>
+
+        <div id="calendar-result"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MỤC 6: PHONG THỦY BÁT TRẠCH • KỲ MÔN • KINH DỊCH • SIM SỐ • THẦN SỐ HỌC • ĐỒNG HỒ KINH LẠC
+         ==================================================================== -->
+    <section id="tab-synthesis" class="tab-pane">
+      <!-- BỘ CHỌN CHẾ ĐỘ XEM THÔNG MINH CHO MỤC 6 (CHỐNG TRÀN TRANG & DỄ TRA CỨU) -->
+      <div class="section-card" style="padding:12px 16px;margin-bottom:16px;border:1.5px solid var(--border-gold);background:linear-gradient(180deg,#fffdf5 0%,var(--bg-surface) 100%)">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <div style="font-size:0.84rem;font-weight:800;color:var(--brand-primary)">
+            🎛️ Chế Độ Hiển Thị Phong Thủy &amp; Cải Vận (Bấm chọn phân khu bạn cần dùng để màn hình luôn gọn gàng):
+          </div>
+          <span style="font-size:0.75rem;color:var(--text-muted)">💡 Gồm 7 Môn Cổ Học Tinh Hoa &amp; 17 Công Cụ Ứng Dụng Đời Sống</span>
+        </div>
+        <div class="school-selector-bar" id="synthesis-master-view-bar" style="margin-bottom:0">
+          <button type="button" class="school-tab-btn active" data-synview="all" onclick="App.setSynthesisMasterView('all')">
+            🌟 Xem Toàn Bộ (Gọn Gàng)
+          </button>
+          <button type="button" class="school-tab-btn" data-synview="overview30s" onclick="App.setSynthesisMasterView('overview30s')">
+            ⚡ 1. Tóm Tắt Phong Thủy 30 Giây
+          </button>
+          <button type="button" class="school-tab-btn" data-synview="suite7" onclick="App.setSynthesisMasterView('suite7')">
+            🏮 2. Trung Tâm 7 Môn Cổ Học (Lỗ Ban • Xây Nhà • Huyền Không • Loan Đầu • Thủy Pháp • Lục Hào)
+          </button>
+          <button type="button" class="school-tab-btn" data-synview="tools17" onclick="App.setSynthesisMasterView('tools17')">
+            🧭 3. Hệ Sinh Thái 17 Công Cụ Cải Vận (Bát Trạch • Kỳ Môn • Kinh Dịch • Sim • Thần Số • Tarot)
+          </button>
+        </div>
+      </div>
+
+      <!-- BẢNG TÓM TẮT 30 GIÂY PHONG THỦY BẢN MỆNH & BỘ ĐIỀU HƯỚNG NHANH -->
+      <div id="fengshui-iching-overview-30s" style="margin-bottom:20px"></div>
+
+      <!-- TRUNG TÂM 7 MÔN PHONG THỦY & THUẬT SỐ PHƯƠNG ĐÔNG KINH ĐIỂN -->
+      <div class="section-card" id="eastern-master-suite-card" style="border:2px solid var(--border-gold);background:linear-gradient(180deg,#fffdf7 0%,var(--bg-surface) 100%);margin-bottom:20px">
+        <div class="section-header">
+          <div>
+            <h2 style="color:var(--brand-primary)">🏮 Trung Tâm 7 Môn Phong Thủy &amp; Thuật Số Phương Đông Kinh Điển (Thước Lỗ Ban • Tuổi Xây Nhà • Huyền Không Vận 9 • Loan Đầu • Thủy Pháp • Lục Hào • Chỉ Tay)</h2>
+            <span style="font-size:0.81rem;color:var(--text-muted)">
+              Bấm chọn từng môn bên dưới để tra cứu &amp; tương tác trực tiếp hoặc bấm <strong>"🌟 Xem Tất Cả 7 Môn"</strong> — diễn giải bình dân, dễ đọc, dễ áp dụng ngay!
+            </span>
+          </div>
+          <span class="chip active">🏮 7 Môn Cổ Học Tinh Hoa</span>
+        </div>
+        <div id="eastern-master-suite-container"></div>
+      </div>
+
+      <div class="section-card" id="ecosystem-17-tools-card">
+        <div class="section-header" style="flex-wrap:wrap;gap:10px">
+          <div>
+            <h2>🧭 Hệ Sinh Thái 17 Công Cụ Cải Vận: Phong Thủy • Kỳ Môn • Kinh Dịch • Sim Số • Thần Số Học</h2>
+            <span style="font-size:0.8rem;color:var(--text-muted)">Bấm chọn nhóm chủ đề hoặc chọn từng công cụ bên dưới để hiển thị gọn gàng, dễ nhìn</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap" id="subtool-category-filter">
+            <button type="button" class="chip active" data-catfilter="all" onclick="App.filterSubToolsByCategory('all', this)">🌟 Tất Cả (17)</button>
+            <button type="button" class="chip" data-catfilter="fengshui_grp" onclick="App.filterSubToolsByCategory('fengshui_grp', this)">🏠 Phong Thủy &amp; Địa Lý (3)</button>
+            <button type="button" class="chip" data-catfilter="divination_grp" onclick="App.filterSubToolsByCategory('divination_grp', this)">☯️ Kinh Dịch • Kỳ Môn • Tarot (4)</button>
+            <button type="button" class="chip" data-catfilter="luck_grp" onclick="App.filterSubToolsByCategory('luck_grp', this)">🔢 Sim • Tên • Thần Số • Hộ Mệnh (5)</button>
+            <button type="button" class="chip" data-catfilter="wellness_grp" onclick="App.filterSubToolsByCategory('wellness_grp', this)">🧘 Dưỡng Sinh • Tướng Pháp • AI (5)</button>
+          </div>
+        </div>
+
+        <div class="school-selector-bar" id="tools-subtab-bar">
+          <button type="button" class="school-tab-btn active" data-subtool="fengshui" data-cat="fengshui_grp">🏠 1. La Bàn Bát Trạch &amp; Cửu Tinh</button>
+          <button type="button" class="school-tab-btn" data-subtool="floorplan" data-cat="fengshui_grp">📐 2. Áp Mặt Bằng &amp; Bàn Thờ / Bếp</button>
+          <button type="button" class="school-tab-btn" data-subtool="qimen" data-cat="divination_grp">⛩️ 3. Kỳ Môn Độn Giáp Xuất Hành</button>
+          <button type="button" class="school-tab-btn" data-subtool="iching" data-cat="divination_grp">🪙 4. Gieo Quẻ Kinh Dịch 64 Quẻ</button>
+          <button type="button" class="school-tab-btn" data-subtool="simplate" data-cat="luck_grp">📱 5. Sim Số &amp; Biển Số Hợp Mệnh</button>
+          <button type="button" class="school-tab-btn" data-subtool="numerology" data-cat="luck_grp">🔢 6. Thần Số Học &amp; Đông Tây</button>
+          <button type="button" class="school-tab-btn" data-subtool="clock" data-cat="wellness_grp">⏰ 7. Đồng Hồ Kinh Lạc Đông Y</button>
+          <button type="button" class="school-tab-btn" data-subtool="luckycard" data-cat="luck_grp">🪪 8. Thẻ Hộ Mệnh Cá Nhân (Tải PNG)</button>
+          <button type="button" class="school-tab-btn" data-subtool="naming" data-cat="luck_grp">👶 9. Đặt Tên Theo Dụng Thần</button>
+          <button type="button" class="school-tab-btn" data-subtool="rectify" data-cat="wellness_grp">🔮 10. Trắc Nghiệm 10 Câu Định Giờ Sinh</button>
+          <button type="button" class="school-tab-btn" data-subtool="kline" data-cat="luck_grp">📈 11. Sóng Vận Mệnh K-Line</button>
+          <button type="button" class="school-tab-btn" data-subtool="auspiciousdate" data-cat="divination_grp">📅 12. Trạch Nhật Chọn Ngày Đại Cát</button>
+          <button type="button" class="school-tab-btn" data-subtool="astrogeo" data-cat="fengshui_grp">🗺️ 13. Vùng Đất Vượng Mệnh</button>
+          <button type="button" class="school-tab-btn" data-subtool="aiadvisor" data-cat="wellness_grp">💬 14. Trợ Lý AI Vấn Đáp Mệnh Lý</button>
+          <button type="button" class="school-tab-btn" data-subtool="physiognomy" data-cat="wellness_grp">🧬 15. Nhân Tướng Học &amp; Khí Sắc</button>
+          <button type="button" class="school-tab-btn" data-subtool="luckjournal" data-cat="wellness_grp">📈 16. Nhật Ký Nghiệm Lý Vận Khí</button>
+          <button type="button" class="school-tab-btn" data-subtool="tarot" data-cat="divination_grp">🔮 17. Bói Bài Tarot &amp; Thông Điệp Vũ Trụ</button>
+        </div>
+
+        <div id="subtool-fengshui"></div>
+        <div id="subtool-qimen" style="display:none"></div>
+        <div id="subtool-iching" style="display:none"></div>
+        <div id="subtool-simplate" style="display:none"></div>
+        <div id="subtool-numerology" style="display:none"></div>
+        <div id="subtool-clock" style="display:none"></div>
+        <div id="subtool-luckycard" style="display:none"></div>
+        <div id="subtool-naming" style="display:none"></div>
+        <div id="subtool-rectify" style="display:none"></div>
+        <div id="subtool-kline" style="display:none">
+          <div style="overflow-x:auto;background:var(--bg-subtle);border-radius:12px;padding:16px;border:1px solid var(--border-light);margin-bottom:18px">
+            <svg id="life-kline-svg" viewBox="0 0 960 260" style="width:100%;min-width:680px;height:auto"></svg>
+          </div>
+          <div id="synthesis-content"></div>
+        </div>
+        <div id="subtool-auspiciousdate" style="display:none"></div>
+        <div id="subtool-astrogeo" style="display:none"></div>
+        <div id="subtool-aiadvisor" style="display:none"></div>
+        <div id="subtool-physiognomy" style="display:none"></div>
+        <div id="subtool-luckjournal" style="display:none"></div>
+        <div id="subtool-floorplan" style="display:none"></div>
+        <div id="subtool-tarot" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MỤC 7: CHIÊM TINH HỌC PHƯƠNG TÂY (BẢN ĐỒ SAO NATAL CHART CHUYÊN SÂU & DỄ HIỂU)
+         ==================================================================== -->
+    <section id="tab-western" class="tab-pane">
+      <!-- BỘ CHỌN CHẾ ĐỘ XEM 5 PHÂN KHU GỌN GÀNG (CHỐNG NGỘP CHỮ & DỄ TRA CỨU) -->
+      <div class="section-card" style="padding:12px 16px;margin-bottom:14px;border:1.5px solid var(--border-gold);background:linear-gradient(180deg,#fffdf5 0%,var(--bg-surface) 100%)">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <div style="font-size:0.84rem;font-weight:800;color:var(--brand-primary)">
+            🎛️ Chế Độ Hiển Thị Thông Minh (Bấm chọn từng phần để đọc tập trung, không phải cuộn trang dài):
+          </div>
+          <span style="font-size:0.76rem;color:var(--text-muted)">💡 Mặc định mở gọn gàng • Bấm vào bất kỳ phân khu nào bên dưới</span>
+        </div>
+        <div class="school-selector-bar" id="western-master-view-bar" style="margin-bottom:8px">
+          <button type="button" class="school-tab-btn active" data-wzone="all" onclick="App.setWesternMasterZone('all')">
+            🌟 Xem Toàn Bộ (Gọn Gàng)
+          </button>
+          <button type="button" class="school-tab-btn" data-wzone="core" onclick="App.setWesternMasterZone('core')">
+            🎡 1. Bản Đồ Sao Gốc (Big 3 • Chủ Tinh • Bánh Xe 360°)
+          </button>
+          <button type="button" class="school-tab-btn" data-wzone="forecast" onclick="App.setWesternMasterZone('forecast')">
+            📅 2. Dự Báo Vận Khí &amp; Ra-Đa Nghịch Hành
+          </button>
+          <button type="button" class="school-tab-btn" data-wzone="tools" onclick="App.setWesternMasterZone('tools')">
+            🔮 3. 6 Công Cụ Ứng Dụng (Cặp Đôi • Địa Lý • Sinh Nhật • Kiếm Tiền)
+          </button>
+          <button type="button" class="school-tab-btn" data-wzone="deep" onclick="App.setWesternMasterZone('deep')">
+            🪐 4. Chi Tiết 19 Tinh曜 • 12 Nhà • Ma Trận Góc Chiếu
+          </button>
+          <button type="button" class="school-tab-btn" data-wzone="cycles" onclick="App.setWesternMasterZone('cycles')">
+            ⏳ 5. Cột Mốc Đời Người &amp; Giao Thoa Đông–Tây
+          </button>
+        </div>
+
+        <!-- THANH LỘ TRÌNH NHẢY NHANH -->
+        <div class="bazi-step-nav" style="margin-bottom:0;padding-top:6px;border-top:1px dashed var(--border-light)">
+          <span style="font-size:0.78rem;font-weight:800;color:var(--brand-primary)">🧭 Nhảy nhanh tới mục:</span>
+          <a href="#western-summary-card" class="step-pill step-pill-highlight" onclick="App.setWesternMasterZone('all')">🌟 Big 3 &amp; Chủ Tinh</a>
+          <a href="#western-step-1" class="step-pill step-pill-highlight" onclick="App.setWesternMasterZone('all')">🎡 Bánh Xe 360°</a>
+          <a href="#western-step-forecast" class="step-pill step-pill-highlight" onclick="App.setWesternMasterZone('all')">📅 Dự Báo Ngày/Tuần/Tháng/Năm</a>
+          <a href="#western-step-forecast" class="step-pill step-pill-highlight" onclick="App.setWesternMasterZone('all');App.setWesternForecastMode('retro')">🔭 Lịch Nghịch Hành &amp; Nhật/Nguyệt Thực</a>
+          <a href="#western-step-advanced-suite" class="step-pill step-pill-highlight" onclick="App.setWesternMasterZone('all');App.setWesternAdvToolMode('synastry')">💞 Độ Hợp Cặp Đôi</a>
+          <a href="#western-step-advanced-suite" class="step-pill step-pill-highlight" onclick="App.setWesternMasterZone('all');App.setWesternAdvToolMode('astrogeo')">🗺️ Đất Lành</a>
+          <a href="#western-step-advanced-suite" class="step-pill step-pill-highlight" onclick="App.setWesternMasterZone('all');App.setWesternAdvToolMode('solarReturn')">🎂 Lá Số Sinh Nhật</a>
+          <a href="#western-step-advanced-suite" class="step-pill step-pill-highlight" onclick="App.setWesternMasterZone('all');App.setWesternAdvToolMode('progressions')">⏳ Tiến Tinh</a>
+          <a href="#western-step-advanced-suite" class="step-pill step-pill-highlight" onclick="App.setWesternMasterZone('all');App.setWesternAdvToolMode('vocational')">💎 Kiếm Tiền</a>
+          <a href="#western-step-advanced-suite" class="step-pill step-pill-highlight" onclick="App.setWesternMasterZone('all');App.setWesternAdvToolMode('planetaryHours')">🕰️ 24 Giờ Hành Tinh</a>
+          <a href="#western-step-2" class="step-pill" onclick="App.setWesternMasterZone('all')">🪐 19 Tinh曜 (Có Lilith, Juno, Vertex)</a>
+          <a href="#western-step-3" class="step-pill" onclick="App.setWesternMasterZone('all')">🏠 12 Nhà &amp; Bảng Điểm</a>
+          <a href="#western-step-4" class="step-pill" onclick="App.setWesternMasterZone('all')">📐 Ma Trận Góc Chiếu</a>
+          <a href="#western-step-5" class="step-pill" onclick="App.setWesternMasterZone('all')">🌊 7 Cột Mốc Đời Người</a>
+          <a href="#western-step-6" class="step-pill" onclick="App.setWesternMasterZone('all')">☯️ Đông – Tây</a>
+        </div>
+      </div>
+
+      <!-- BẢN TỔNG KẾT "BIG THREE" TRONG 1 PHÚT & CẨM NANG CHO NGƯỜI MỚI -->
+      <div class="section-card" id="western-summary-card" style="border:2px solid var(--border-gold);background:linear-gradient(180deg,#fffdf7 0%,#ffffff 100%);margin-bottom:20px">
+        <div class="section-header" style="border-bottom:1px solid var(--border-gold);padding-bottom:12px;margin-bottom:14px">
+          <div>
+            <h2 style="font-size:1.15rem;color:var(--brand-primary);display:flex;align-items:center;gap:8px">
+              <span>♈</span> Tóm Tắt Bản Đồ Sao Trong 1 Phút ("Big Three" • Chủ Tinh Mệnh • Hành Tinh Tối Cao &amp; Thể Ngày/Đêm)
+            </h2>
+            <span style="font-size:0.83rem;color:var(--text-muted)">
+              Giải mã toàn diện <strong>Mặt Trời • Mặt Trăng • Cung Mọc</strong>, tìm <strong>Vị Thuyền Trưởng Dẫn Đường (Chart Ruler)</strong>, <strong>Chuỗi Quyền Lực Chủ Tinh (Final Dispositor)</strong> và <strong>Thể Lá Số Ngày/Đêm (Sect)</strong> theo đúng giờ &amp; nơi sinh!
+            </span>
+          </div>
+          <span class="chip active" style="font-size:0.75rem;background:#15803d;color:#ffffff">💡 Chuẩn Thiên Văn Học Tropical Zodiac</span>
+        </div>
+
+        <div id="western-big3-summary"></div>
+
+        <!-- CẨM NANG ĐỌC BẢN ĐỒ SAO TRONG 30 GIÂY CHO NGƯỜI MỚI -->
+        <details style="margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border-light);cursor:pointer">
+          <summary style="font-weight:800;font-size:0.9rem;color:var(--brand-primary)">
+            📖 Cẩm Nang Cho Người Mới: Cách Đọc Bản Đồ Sao Phương Tây Trong 30 Giây (Hiểu Ngay Không Cần Nhớ Thuật Ngữ) ▼
+          </summary>
+          <div style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;font-size:0.83rem;line-height:1.55">
+            <div style="padding:10px 12px;border-radius:8px;background:var(--bg-surface);border-left:3.5px solid #b45309">
+              <strong style="color:var(--brand-primary)">1️⃣ "Big Three" (Bộ Ba Quyền Lực) là gì?</strong>
+              <div style="color:var(--text-body);margin-top:3px">• <strong>☀️ Mặt Trời (Sun):</strong> Bản chất thật &amp; Lý trí của bạn.<br>• <strong>🌙 Mặt Trăng (Moon):</strong> Trái tim, cảm xúc thầm kín &amp; Nhu cầu an toàn.<br>• <strong>⬆️ Cung Mọc (Ascendant):</strong> Vẻ ngoài, ấn tượng đầu tiên &amp; Cách bạn bước ra xã hội.</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:8px;background:var(--bg-surface);border-left:3.5px solid #15803d">
+              <strong style="color:#15803d">2️⃣ Phân biệt: Hành Tinh • Cung • Nhà</strong>
+              <div style="color:var(--text-body);margin-top:3px">Hãy tưởng tượng một bộ phim:<br>• <strong>Hành Tinh (Sao):</strong> Là <em>Diễn viên</em> (Ai đang hành động?).<br>• <strong>12 Cung Hoàng Đạo:</strong> Là <em>Tính cách &amp; Trang phục</em> của diễn viên (Hành động theo kiểu nào?).<br>• <strong>12 Nhà (Houses):</strong> Là <em>Sân khấu đời sống</em> (Diễn ra ở lĩnh vực Tiền bạc, Sự nghiệp hay Hôn nhân?).</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:8px;background:var(--bg-surface);border-left:3.5px solid #0284c7">
+              <strong style="color:#0284c7">3️⃣ 4 Nguyên Tố (Lửa • Đất • Khí • Nước)</strong>
+              <div style="color:var(--text-body);margin-top:3px">• <strong>🔥 Lửa:</strong> Nhiệt huyết, hành động nhanh.<br>• <strong>🌍 Đất:</strong> Thực tế, giỏi giữ tiền &amp; xây dựng.<br>• <strong>💨 Khí:</strong> Thông minh, giỏi giao tiếp &amp; ý tưởng.<br>• <strong>💧 Nước:</strong> Tình cảm sâu sắc, trực giác nhạy bén.</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:8px;background:var(--bg-surface);border-left:3.5px solid #7e22ce">
+              <strong style="color:#7e22ce">4️⃣ Góc Chiếu (Aspects) là gì?</strong>
+              <div style="color:var(--text-body);margin-top:3px">Là các đường kẻ nối các hành tinh ở tâm vòng tròn:<br>• <strong>Đường Xanh (Tam hợp 120° / Lục hợp 60°):</strong> Tài năng thiên bẩm, thuận lợi.<br>• <strong>Đường Đỏ/Cam (Vuông góc 90° / Đối đỉnh 180°):</strong> Năng lượng thử thách thúc đẩy bạn rèn bản lĩnh vượt trội!</div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- BƯỚC 1: BÁNH XE BẢN ĐỒ SAO 360 ĐỘ & CÂN BẰNG 4 NGUYÊN TỐ - 3 PHẨM CHẤT (ĐƯA LÊN NGAY SAU BIG 3 ĐỂ NGƯỜI DÙNG THẤY NGAY LÁ SỐ!) -->
+      <div class="section-card" id="western-step-1">
+        <div class="section-header">
+          <h2>🎡 Bước 1: Bánh Xe Bản Đồ Sao 360° (Natal Chart Wheel), Cân Bằng 4 Nguyên Tố &amp; Bảng 19 Tinh曜</h2>
+          <span style="font-size:0.8rem;color:var(--text-muted)">💡 Bấm vào từng hành tinh trên vòng tròn hoặc bảng bên dưới để xem giải nghĩa chi tiết</span>
+        </div>
+        <div id="western-wheel-and-elements"></div>
+      </div>
+
+      <!-- DỰ BÁO VẬN KHÍ NGÀY, TUẦN (7 NGÀY), 12 THÁNG, VẬN NĂM CÁ NHÂN, LỊCH NGHỊCH HÀNH & VẬN ĐOÁN THẾ GIỚI -->
+      <div class="section-card" id="western-step-forecast" style="border:1.5px solid var(--border-gold)">
+        <div class="section-header">
+          <div>
+            <h2>📅 Dự Báo Vận Khí Ngày • Tuần • Biểu Đồ Sóng 12 Tháng • Vận Năm • Ra-Đa Nghịch Hành &amp; Thế Giới</h2>
+            <span style="font-size:0.81rem;color:var(--text-muted)">
+              Tính toán chính xác <strong>Mặt Trăng, Mặt Trời, Sao Mộc, Sao Thổ đang đi qua Nhà số mấy trong Bản Đồ Sao của riêng bạn</strong>, kèm <strong>Lịch Sao Thủy Nghịch Hành &amp; Nhật – Nguyệt Thực</strong>!
+            </span>
+          </div>
+          <span class="chip active">🎯 Cá Nhân Hóa &amp; Vĩ Mô Toàn Cầu</span>
+        </div>
+        <div id="western-personal-forecasts"></div>
+      </div>
+
+      <!-- BỘ 6 CHUYÊN ĐỀ CHIÊM TINH PHƯƠNG TÂY NÂNG CAO & ỨNG DỤNG THỰC CHIẾN -->
+      <div class="section-card" id="western-step-advanced-suite" style="border:2px solid var(--border-gold);background:linear-gradient(180deg,#fffdf8 0%,var(--bg-surface) 100%)">
+        <div class="section-header">
+          <div>
+            <h2 style="color:var(--brand-primary)">🔮 Trung Tâm 6 Chuyên Đề Chiêm Tinh Ứng Dụng (Tình Duyên Bánh Xe Đôi • Địa Lý • Sinh Nhật • Tiến Tinh • Kiếm Tiền &amp; Giờ Tốt)</h2>
+            <span style="font-size:0.81rem;color:var(--text-muted)">
+              Chọn từng chuyên đề bên dưới để tương tác trực tiếp hoặc bấm <strong>"🌟 Xem Tất Cả 6 Chuyên Đề"</strong> — được trình bày trực quan, dễ đọc và dễ áp dụng ngay vào đời sống!
+            </span>
+          </div>
+          <span class="chip active">✨ 6 Công Cụ Chuyên Sâu</span>
+        </div>
+        <div id="western-advanced-suite-container"></div>
+      </div>
+
+      <!-- BƯỚC 2: GIẢI MÃ CHUYÊN SÂU 19 HÀNH TINH & ĐIỂM NHẠY CẢM -->
+      <div class="section-card" id="western-step-2">
+        <div class="section-header">
+          <h2>🪐 Bước 2: Giải Mã Chuyên Sâu 19 Hành Tinh &amp; Điểm Nhạy Cảm (Bổ Sung Sao Hôn Nhân Juno ⚵ • Hắc Nguyệt Lilith ⚸ • Định Mệnh Vertex Vx)</h2>
+          <span style="font-size:0.8rem;color:var(--brand-primary);font-weight:700">Mỗi thẻ đều có mục "💡 Hiểu đơn giản" dành cho người mới</span>
+        </div>
+        <div class="school-selector-bar" id="western-planet-filter"></div>
+        <div id="western-planets-detail"></div>
+      </div>
+
+      <!-- BƯỚC 3: GIẢI MÃ 12 NHÀ CHIÊM TINH (12 LĨNH VỰC ĐỜI SỐNG) & BẢNG ĐIỂM SỨC MẠNH -->
+      <div class="section-card" id="western-step-3">
+        <div class="section-header">
+          <h2>🏠 Bước 3: Thước Đo Sức Mạnh &amp; Giải Mã 12 Nhà Chiêm Tinh (Bản Đồ 12 Lĩnh Vực Đời Sống)</h2>
+          <span style="font-size:0.8rem;color:var(--text-muted)">Chấm điểm độ vượng 12 lĩnh vực và xem từng Nhà đóng ở Cung Hoàng Đạo nào</span>
+        </div>
+        <div id="western-houses-detail"></div>
+      </div>
+
+      <!-- BƯỚC 4: MA TRẬN GÓC CHIẾU (ASPECTS) & CẤU TRÚC ĐẶC BIỆT -->
+      <div class="section-card" id="western-step-4">
+        <div class="section-header">
+          <h2>📐 Bước 4: Ma Trận Lưới Góc Chiếu Tam Giác (Aspect Grid) &amp; Hình Thái Đặc Biệt (Grand Trine, Kite, T-Square, Grand Cross, Yod)</h2>
+          <span style="font-size:0.8rem;color:var(--text-muted)">Bấm vào bất kỳ ô giao nhau nào trên Ma trận lưới để xem ngay giải nghĩa tương tác giữa 2 hành tinh</span>
+        </div>
+        <div id="western-aspects-detail"></div>
+      </div>
+
+      <!-- BƯỚC 5: DỰ BÁO VẬN HẠN TRANSIT & 7 CỘT MỐC ĐỜI NGƯỜI (JUPITER RETURN, SATURN RETURN, URANUS OPPOSITION, CHIRON RETURN) -->
+      <div class="section-card" id="western-step-5">
+        <div class="section-header">
+          <h2>🌊 Bước 5: Dự Báo Vận Hạn Lưu Niên (Transits) &amp; Bản Đồ 7 Cột Mốc Vận Hạn Lớn Đời Người (18 – 60+ Tuổi)</h2>
+          <span style="font-size:0.8rem;color:var(--brand-primary);font-weight:700">Bao gồm Chu kỳ Đại Cát Sao Mộc 12 năm, Bước ngoặt La Hầu 18.6 năm, Sao Thổ 29.5 năm, Lột xác tuổi 40 &amp; Chữa lành tuổi 50</span>
+        </div>
+        <div id="western-transits-detail"></div>
+      </div>
+
+      <!-- BƯỚC 6: ĐỐI CHIẾU GIAO THOA ĐÔNG - TÂY (BÁT TỰ + TỬ VI + BẢN ĐỒ SAO) -->
+      <div class="section-card" id="western-step-6">
+        <div class="section-header">
+          <h2>☯️ Bước 6: Giao Thoa Minh Triết Đông – Tây (Đối Chiếu Tứ Trụ • Tử Vi &amp; Chiêm Tinh Phương Tây)</h2>
+          <span style="font-size:0.8rem;color:var(--text-muted)">Kết hợp 3 hệ thống huyền học lớn nhất thế giới trên cùng một lá số</span>
+        </div>
+        <div id="western-eastwest-detail"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MỤC 8: XEM CHỈ TAY & THỦ TƯỚNG HỌC PHƯƠNG ĐÔNG CHUYÊN SÂU
+         ==================================================================== -->
+    <section id="tab-palmistry" class="tab-pane">
+      <!-- BỘ CHỌN CHẾ ĐỘ XEM GỌN GÀNG CHO TAB CHỈ TAY -->
+      <div class="section-card" style="padding:12px 16px;margin-bottom:14px;border:1.5px solid #be185d;background:linear-gradient(180deg,#fff1f2 0%,var(--bg-surface) 100%)">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <div style="font-size:0.84rem;font-weight:800;color:#be185d">
+            ✋ Chế Độ Xem Thông Minh (Chọn xem trọn bộ hoặc bấm riêng từng Bước để đối chiếu bàn tay thật dễ dàng):
+          </div>
+          <span style="font-size:0.75rem;color:var(--text-muted)">💡 Hỗ trợ lật gương Tay Trái ↔ Tay Phải &amp; Bấm 10 đầu ngón tay</span>
+        </div>
+        <div class="school-selector-bar" id="palm-master-view-bar" style="margin-bottom:0">
+          <button type="button" class="school-tab-btn active" data-pstep="all" onclick="App.setPalmStepView('all')">
+            🌟 Xem Trọn Bộ (6 Bước)
+          </button>
+          <button type="button" class="school-tab-btn" data-pstep="step1" onclick="App.setPalmStepView('step1')">
+            🖐️ Bước 1: Sơ Đồ SVG 21 Vùng &amp; Trái/Phải
+          </button>
+          <button type="button" class="school-tab-btn" data-pstep="step2" onclick="App.setPalmStepView('step2')">
+            🔍 Bước 2: Tự Khám Tay (12 Câu &amp; 5 Mẫu)
+          </button>
+          <button type="button" class="school-tab-btn" data-pstep="step3" onclick="App.setPalmStepView('step3')">
+            🌀 Bước 3: Bói 10 Ngón Hoa Tay (Đẩu/Ký)
+          </button>
+          <button type="button" class="school-tab-btn" data-pstep="step4" onclick="App.setPalmStepView('step4')">
+            🌟 Bước 4: 12 Quý Văn SVG &amp; 6 Tiểu Văn
+          </button>
+          <button type="button" class="school-tab-btn" data-pstep="step5" onclick="App.setPalmStepView('step5')">
+            ⏳ Bước 5: Thước Đo Tuổi Lưu Niên (18–75t)
+          </button>
+          <button type="button" class="school-tab-btn" data-pstep="step6" onclick="App.setPalmStepView('step6')">
+            💍 Bước 6: Nốt Ruồi • Đeo Nhẫn • Đông Y Huyệt Đạo
+          </button>
+        </div>
+      </div>
+
+      <div id="palmistry-master-container"></div>
+    </section>
+  </div>
+
+  <!-- THANH CÔNG CỤ NỔI GỌN GÀNG GÓC DƯỚI PHẢI (FLOATING QUICK DOCK - TINH GỌN 8 NÚT CỐT LÕI) -->
+  <div class="floating-dock" id="floating-dock">
+    <button type="button" class="dock-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Lên đầu trang">⬆️ Đầu trang</button>
+    <button type="button" class="dock-btn" onclick="App.quickJump('daily')" title="Xem vận khí hôm nay">☀️ Hôm nay</button>
+    <button type="button" class="dock-btn" onclick="App.switchTab('tab-bazi')" title="Bàn Tứ Trụ &amp; Đại Vận">🏛️ Tứ Trụ</button>
+    <button type="button" class="dock-btn" onclick="App.switchTab('tab-tuvi')" title="Bàn Tử Vi 12 Cung">🌌 Tử Vi</button>
+    <button type="button" class="dock-btn" onclick="App.switchTab('tab-synthesis')" title="Phong Thủy • Kinh Dịch • 17 Công Cụ">🧭 Phong Thủy</button>
+    <button type="button" class="dock-btn" onclick="App.quickJump('western')" title="Chiêm Tinh Phương Tây (Bản Đồ Sao)">♈ Bản Đồ Sao</button>
+    <button type="button" class="dock-btn" onclick="App.quickJump('palmistry')" title="Xem Chỉ Tay &amp; Thủ Tướng Học">✋ Chỉ Tay</button>
+    <button type="button" class="dock-btn" onclick="App.openDossierModal()" title="Toàn Thư Mệnh Lý Bản In Thượng Lưu">📑 Toàn Thư</button>
+  </div>
+
+  <!-- THÔNG BÁO NHẸ (TOAST NOTIFICATION) -->
+  <div class="hk-toast" id="hk-toast"></div>
+
+  <!-- MODAL TOÀN THƯ MỆNH LÝ XUẤT BẢN THƯỢNG LƯU -->
+  <div class="modal-backdrop" id="dossier-modal">
+    <div class="dossier-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;border-bottom:1px solid var(--border-light);padding-bottom:12px">
+        <div>
+          <span style="font-size:0.75rem;font-weight:800;color:var(--brand-primary);text-transform:uppercase;letter-spacing:0.08em">EXECUTIVE DOSSIER REPORT</span>
+          <h3 style="margin:2px 0 0;font-size:1.25rem;color:var(--text-main)">Toàn Thư Vận Mệnh Bản In Thượng Lưu</h3>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ In / Xuất PDF Ngay</button>
+          <button type="button" class="btn" id="btn-close-dossier">✕ Đóng</button>
+        </div>
+      </div>
+      <div id="dossier-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- MODAL TỪ ĐIỂN MỆNH LÝ -->
+  <div class="modal-backdrop" id="dict-modal">
+    <div class="modal-box">
+      <div id="modal-category" style="font-size:0.76rem;text-transform:uppercase;color:var(--text-muted);font-weight:700"></div>
+      <h3 id="modal-title"></h3>
+      <div id="modal-body" class="school-body" style="margin-bottom:18px;color:var(--text-body);font-size:0.92rem"></div>
+      <div style="text-align:right">
+        <button type="button" class="btn btn-primary" id="btn-close-modal">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SỔ TAY QUẢN LÝ LÁ SỐ (CHART LIBRARY) -->
+  <div id="modal-chart-library" class="hk-modal" style="display:none">
+    <div class="hk-modal-backdrop" onclick="App.closeChartLibrary()"></div>
+    <div class="hk-modal-dialog" style="max-width:680px">
+      <div class="hk-modal-header">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:1.3rem">📁</span>
+          <div>
+            <h3 style="margin:0;font-size:1.05rem;color:var(--brand-primary)">Sổ Tay Quản Lý Lá Số (Chart Library)</h3>
+            <p style="margin:0;font-size:0.76rem;color:var(--text-muted)">Lưu trữ, gắn nhãn và chuyển đổi 1-chạm giữa các lá số</p>
+          </div>
+        </div>
+        <button type="button" class="hk-modal-close" onclick="App.closeChartLibrary()">✕</button>
+      </div>
+      <div class="hk-modal-body">
+        <!-- Form lưu nhanh lá số hiện tại -->
+        <div style="background:var(--bg-subtle);border:1px solid var(--border-light);border-radius:10px;padding:12px;margin-bottom:14px">
+          <strong style="font-size:0.86rem;color:var(--brand-primary);display:block;margin-bottom:8px">💾 Lưu Lá Số Đang Xem Vào Sổ Tay:</strong>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input type="text" id="lib-inp-name" class="form-control" style="flex:1;min-width:180px" placeholder="Tên gợi nhớ (VD: Mẹ, Vợ yêu, Anh Hoàng CEO...)" />
+            <select id="lib-inp-tag" class="form-control" style="width:130px">
+              <option value="Gia đình">👨‍👩‍👧 Gia đình</option>
+              <option value="Khách hàng">💼 Khách hàng</option>
+              <option value="Đối tác">🤝 Đối tác</option>
+              <option value="Bạn bè">🎉 Bạn bè</option>
+              <option value="Khác">📌 Khác</option>
+            </select>
+            <button type="button" class="btn btn-primary" id="btn-save-to-library">💾 Lưu Ngay</button>
+          </div>
+        </div>
+
+        <!-- Bộ lọc Tag & Nút Sao Lưu / Khôi Phục -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+          <div class="lib-tags-filter" style="display:flex;gap:4px">
+            <button type="button" class="chip active" data-libtag="all">Tất Cả (<span id="lib-count-all">0</span>)</button>
+            <button type="button" class="chip" data-libtag="Gia đình">Gia đình</button>
+            <button type="button" class="chip" data-libtag="Khách hàng">Khách hàng</button>
+            <button type="button" class="chip" data-libtag="Đối tác">Đối tác</button>
+            <button type="button" class="chip" data-libtag="Bạn bè">Bạn bè</button>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="chip" id="btn-lib-export" title="Xuất file JSON sao lưu">📥 Xuất File</button>
+            <button type="button" class="chip" id="btn-lib-import" title="Nhập file JSON sao lưu">📤 Nhập File</button>
+          </div>
+        </div>
+
+        <!-- Danh sách thẻ lá số -->
+        <div id="lib-profiles-list" style="display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto;padding-right:4px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TÌM KIẾM NHANH TOÀN DIỆN (CTRL + K) -->
+  <div id="modal-global-search" class="hk-modal" style="display:none">
+    <div class="hk-modal-backdrop" onclick="App.closeSearchModal()"></div>
+    <div class="hk-modal-dialog" style="max-width:640px">
+      <div class="hk-modal-header" style="padding-bottom:10px">
+        <div style="display:flex;align-items:center;gap:8px;width:100%">
+          <span style="font-size:1.2rem">🔍</span>
+          <input type="text" id="inp-modal-search" class="form-control" style="font-size:0.95rem;padding:8px 12px;flex:1" placeholder="Gõ từ khóa: Két sắt, Mua nhà, Khởi nghiệp, Sát tinh, Dạ dày, Vợ chồng..." autocomplete="off" />
+          <button type="button" class="hk-modal-close" onclick="App.closeSearchModal()">✕</button>
+        </div>
+      </div>
+      <div class="hk-modal-body" style="padding-top:8px">
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px">
+          Gợi ý nhanh: <strong>Két sắt, Mô phỏng 2026, Dạ dày, Khởi nghiệp, Sát tinh, Nô bộc, Mua nhà, Dụng thần...</strong>
+        </div>
+        <div id="modal-search-results" style="max-height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/lunar-engine.js"></script>
+  <script src="js/bazi-engine.js"></script>
+  <script src="js/tuvi-engine.js"></script>
+  <script src="js/knowledge-base.js"></script>
+  <script src="js/deep-analysis-engine.js"></script>
+  <script src="js/advanced-tools-engine.js"></script>
+  <script src="js/western-astrology-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3618 @@
+/* ==========================================================================
+   HUYỀN KHÔNG MỆNH LÝ - GIAO DIỆN BẠCH NGỌC HOÀNG KIM (EXECUTIVE ZEN MODERN UI)
+   Thiết kế chuẩn Á Đông Thượng Lưu: Tinh tế • Sang trọng • Thoáng đãng • Đậm chiều sâu
+   Tone màu: Lụa bạch ngọc (#fbfaf6) • Trắng ngọc (#ffffff) • Hổ phách hoàng gia (#b45309)
+   Không gây rối mắt, phân cấp thị giác chuẩn xác, tối ưu trải nghiệm người dùng đa thiết bị.
+   ========================================================================== */
+
+:root, body.hk-app {
+  --bg-page: #fbfaf6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f5f2e9;
+  --bg-accent-soft: #fcf9f2;
+  --bg-glass: rgba(255, 255, 255, 0.92);
+  --border-light: #eae4d5;
+  --border-gold: #dfc288;
+  --border-focus: #b45309;
+
+  --text-main: #0f172a;
+  --text-heading: #1e293b;
+  --text-body: #334155;
+  --text-muted: #64748b;
+
+  --brand-primary: #b45309;
+  --brand-secondary: #0f766e;
+  --brand-gold: #d97706;
+  --brand-gold-bg: #fef3c7;
+  --brand-gradient: linear-gradient(135deg, #b45309 0%, #d97706 50%, #92400e 100%);
+  --brand-gold-glow: 0 4px 20px rgba(180, 83, 9, 0.22);
+  --gold-metallic: linear-gradient(135deg, #d97706 0%, #fef3c7 50%, #b45309 100%);
+
+  /* Bảng màu Ngũ Hành dịu mắt, sang trọng */
+  --el-moc: #15803d;
+  --el-moc-bg: #f0fdf4;
+  --el-moc-border: #bbf7d0;
+
+  --el-hoa: #c2410c;
+  --el-hoa-bg: #fff7ed;
+  --el-hoa-border: #fed7aa;
+
+  --el-tho: #a16207;
+  --el-tho-bg: #fefce8;
+  --el-tho-border: #fef08a;
+
+  --el-kim: #334155;
+  --el-kim-bg: #f8fafc;
+  --el-kim-border: #e2e8f0;
+
+  --el-thuy: #0369a1;
+  --el-thuy-bg: #f0f9ff;
+  --el-thuy-border: #bae6fd;
+
+  --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.03), 0 1px 2px rgba(15, 23, 42, 0.02);
+  --shadow-md: 0 6px 18px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+  --shadow-lg: 0 16px 36px -4px rgba(15, 23, 42, 0.08), 0 6px 14px -3px rgba(15, 23, 42, 0.04);
+  --shadow-gold: 0 8px 24px -2px rgba(180, 83, 9, 0.18);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.65;
+  font-size: 14.5px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tinh chỉnh thanh cuộn thanh lịch */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+::-webkit-scrollbar-thumb {
+  background: #d4ccb8;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-gold);
+}
+
+.app-wrapper {
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: 24px 28px 84px;
+}
+
+/* ==========================================================================
+   1. HEADER THANH LỊCH & GỌN GÀNG (GLASS EMBOSSED)
+   ========================================================================== */
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 24px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(223, 194, 136, 0.45);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 20px -2px rgba(180, 83, 9, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+  margin-bottom: 22px;
+  transition: all 0.2s ease;
+}
+
+.top-header:hover {
+  box-shadow: 0 6px 24px -2px rgba(180, 83, 9, 0.1), var(--shadow-sm);
+  border-color: rgba(223, 194, 136, 0.65);
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.bagua-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 60%, #f59e0b 100%);
+  border: 1.5px solid var(--border-gold);
+  color: var(--brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: bold;
+  box-shadow: 0 4px 14px rgba(180, 83, 9, 0.22);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+}
+
+.bagua-logo:hover {
+  transform: rotate(45deg) scale(1.08);
+  box-shadow: 0 6px 20px rgba(180, 83, 9, 0.35);
+}
+
+.brand-title h1 {
+  font-family: 'Playfair Display', Georgia, -apple-system, serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(135deg, #0f172a 0%, #78350f 70%, #b45309 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 2px;
+}
+
+.brand-title p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 15px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-light);
+  background: var(--bg-surface);
+  color: var(--text-body);
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  user-select: none;
+}
+
+.btn:hover {
+  border-color: var(--border-gold);
+  background: var(--bg-accent-soft);
+  color: var(--brand-primary);
+  transform: translateY(-1.5px);
+  box-shadow: 0 3px 10px rgba(180, 83, 9, 0.12);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 60%, #92400e 100%);
+  color: #ffffff !important;
+  border-color: #92400e;
+  box-shadow: 0 3px 10px rgba(180, 83, 9, 0.25);
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #92400e 0%, #b45309 50%, #78350f 100%);
+  color: #ffffff !important;
+  box-shadow: 0 5px 16px rgba(180, 83, 9, 0.35);
+  transform: translateY(-1.5px);
+}
+
+/* ==========================================================================
+   2. KHUNG NHẬP LIỆU GỌN GÀNG (CÓ THỂ THU GỌN / MỞ RỘNG)
+   ========================================================================== */
+.control-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 18px 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.control-panel.collapsed .form-grid,
+.control-panel.collapsed .quick-bar,
+.control-panel.collapsed .saved-profiles-panel {
+  display: none;
+}
+
+.panel-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.active-profile-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 14px;
+  align-items: end;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.form-control {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-size: 0.88rem;
+  outline: none;
+  transition: all 0.16s ease;
+}
+
+.form-control:focus {
+  border-color: var(--border-focus);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.1);
+}
+
+.saved-profiles-panel {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.saved-profiles-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.saved-profiles-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-heading);
+}
+
+.saved-count-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-accent-soft);
+  color: var(--brand-primary);
+  border: 1px solid var(--border-gold);
+}
+
+.saved-profiles-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-save-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #fef8ee;
+  color: var(--brand-primary);
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn-save-current:hover {
+  background: #faeedb;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.15);
+}
+
+.saved-chips-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 32px;
+}
+
+.profile-card-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  color: var(--text-body);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  user-select: none;
+}
+
+.profile-card-chip:hover {
+  border-color: var(--border-gold);
+  background: var(--bg-accent-soft);
+  color: var(--brand-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.profile-card-chip.active {
+  background: #fcf4e6;
+  border-color: var(--border-gold);
+  color: #78350f;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25);
+}
+
+.profile-card-chip .chip-name {
+  color: var(--text-heading);
+}
+
+.profile-card-chip.active .chip-name {
+  color: var(--brand-primary);
+}
+
+.profile-card-chip .chip-meta {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.profile-card-chip .chip-del-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  margin-left: 4px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1;
+  transition: all 0.14s ease;
+}
+
+.profile-card-chip .chip-del-btn:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.saved-empty-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-light);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  width: 100%;
+}
+
+.quick-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-light);
+}
+
+.quick-bar-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.sample-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  color: var(--text-body);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.chip:hover {
+  background: var(--bg-accent-soft);
+  border-color: var(--border-gold);
+  color: var(--brand-primary);
+  transform: translateY(-1px);
+}
+
+.chip.active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   3. THANH TÓM TẮT CỐT LÕI (4 THẺ SÁNG RÕ HOÀNG KIM)
+   ========================================================================== */
+.summary-ribbon {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.ribbon-card {
+  background: linear-gradient(135deg, #ffffff 0%, #fdfbf7 100%);
+  border: 1.5px solid rgba(223, 194, 136, 0.45);
+  border-left: 4.5px solid var(--brand-primary);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  box-shadow: 0 4px 14px rgba(180, 83, 9, 0.05), var(--shadow-sm);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.ribbon-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -2px rgba(180, 83, 9, 0.12), var(--shadow-md);
+  border-color: rgba(223, 194, 136, 0.75);
+}
+
+.ribbon-card .r-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.ribbon-card .r-value {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-top: 4px;
+  letter-spacing: -0.01em;
+}
+
+.ribbon-card .r-sub {
+  font-size: 0.82rem;
+  color: var(--text-body);
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   4. THANH ĐIỀU HƯỚNG 8 MỤC CHÍNH (2 HÀNG × 4 CỘT CÂN ĐỐI, DỄ NHÌN)
+   ========================================================================== */
+.main-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  background: linear-gradient(180deg, #ede7d8 0%, #e5ddcc 100%);
+  padding: 8px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid #ded5c2;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.03), 0 2px 8px rgba(0,0,0,0.02);
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1100px) {
+  .main-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .main-tabs {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px;
+    gap: 6px;
+    margin-bottom: 16px;
+    border-radius: var(--radius-lg);
+    scrollbar-width: none;
+    background: #e5dfd3;
+    position: sticky;
+    top: 6px;
+    z-index: 95;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.14);
+  }
+  .main-tabs::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.tab-btn {
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  position: relative;
+  user-select: none;
+}
+
+.tab-btn:hover {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text-main);
+  transform: translateY(-1px);
+}
+
+.tab-btn.active {
+  background: #ffffff;
+  border-color: rgba(223, 194, 136, 0.6);
+  color: var(--brand-primary);
+  box-shadow: 0 4px 14px rgba(180, 83, 9, 0.14), 0 1px 3px rgba(0, 0, 0, 0.04);
+  transform: translateY(-1px);
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: var(--brand-gradient);
+}
+
+.tab-pane {
+  display: none;
+  animation: fadeIn 0.22s ease;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   5. MÀU NGŨ HÀNH DỊU MẮT TRÊN NỀN SÁNG
+   ========================================================================== */
+.el-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+
+.el-Mộc  { color: var(--el-moc);  background: var(--el-moc-bg);  border: 1px solid var(--el-moc-border); }
+.el-Hỏa  { color: var(--el-hoa);  background: var(--el-hoa-bg);  border: 1px solid var(--el-hoa-border); }
+.el-Thổ  { color: var(--el-tho);  background: var(--el-tho-bg);  border: 1px solid var(--el-tho-border); }
+.el-Kim  { color: var(--el-kim);  background: var(--el-kim-bg);  border: 1px solid var(--el-kim-border); }
+.el-Thủy { color: var(--el-thuy); background: var(--el-thuy-bg); border: 1px solid var(--el-thuy-border); }
+
+.text-Mộc  { color: var(--el-moc) !important; }
+.text-Hỏa  { color: var(--el-hoa) !important; }
+.text-Thổ  { color: var(--el-tho) !important; }
+.text-Kim  { color: var(--el-kim) !important; }
+.text-Thủy { color: var(--el-thuy) !important; }
+
+/* ==========================================================================
+   6. THẺ SECTION & BẢNG TỨ TRỤ BÁT TỰ THOÁNG ĐÃNG
+   ========================================================================== */
+.section-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.04), var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.section-card:hover {
+  box-shadow: 0 6px 24px -2px rgba(180, 83, 9, 0.06), var(--shadow-md);
+  border-color: rgba(223, 194, 136, 0.5);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.section-header h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: -0.01em;
+}
+
+.bazi-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+.bazi-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: center;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1.5px solid var(--border-light);
+}
+
+.bazi-table th, .bazi-table td {
+  border: 1px solid var(--border-light);
+  padding: 12px 10px;
+  vertical-align: middle;
+}
+
+.bazi-table thead th {
+  background: linear-gradient(180deg, #fcfaf5 0%, #f4eee2 100%);
+  color: var(--text-main);
+  font-size: 0.92rem;
+  font-weight: 800;
+  border-bottom: 2px solid var(--border-gold);
+}
+
+.bazi-table thead th span {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* Cột Trụ Ngày (Nhật Nguyên) nổi bật */
+.bazi-table td:nth-child(4),
+.bazi-table th:nth-child(4) {
+  background-color: #fffdf8;
+  border-left: 1.5px solid rgba(217, 119, 6, 0.35);
+  border-right: 1.5px solid rgba(217, 119, 6, 0.35);
+}
+
+.bazi-row-label {
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--text-body);
+  background: var(--bg-subtle);
+  width: 195px;
+  text-align: left;
+  padding-left: 14px !important;
+}
+
+.pillar-char {
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1.2;
+  cursor: pointer;
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 12px;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.pillar-char:hover {
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 6px 16px rgba(180, 83, 9, 0.2);
+}
+
+.pillar-han {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-left: 4px;
+  font-weight: 500;
+}
+
+.tang-can-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+}
+
+.tang-item {
+  font-size: 0.81rem;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  cursor: pointer;
+}
+
+.tang-item:hover {
+  border-color: var(--border-gold);
+}
+
+.than-sat-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+}
+
+.ts-badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.ts-cat   { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.ts-trung { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+.ts-hung  { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+/* Ngũ Hành Radar & Bars */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (max-width: 920px) {
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.el-bar-row {
+  margin-bottom: 12px;
+}
+
+.el-bar-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.el-bar-track {
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.el-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* ==========================================================================
+   7. BỐ CỤC CHỌN TRƯỜNG PHÁI & 17 PHÂN HỆ CẢI VẬN (MODERN LUXURY PILL BAR)
+   ========================================================================== */
+.school-selector-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding: 8px;
+  background: linear-gradient(180deg, #ede7d8 0%, #e4dcce 100%);
+  border: 1.5px solid #dcd3bf;
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.02);
+  scrollbar-width: thin;
+}
+
+.school-selector-bar::-webkit-scrollbar {
+  height: 5px;
+}
+.school-selector-bar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.school-selector-bar::-webkit-scrollbar-thumb {
+  background: #d4ccb8;
+  border-radius: 999px;
+}
+
+.school-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--text-body);
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  user-select: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.school-tab-btn:hover {
+  background: #ffffff;
+  color: var(--brand-primary);
+  border-color: var(--border-gold);
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 10px rgba(180, 83, 9, 0.12);
+}
+
+.school-tab-btn.active {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 60%, #92400e 100%);
+  color: #ffffff !important;
+  border-color: #92400e;
+  box-shadow: 0 4px 14px rgba(180, 83, 9, 0.28);
+  transform: translateY(-1px);
+}
+
+.deep-school-block {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.deep-school-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.deep-school-header h3 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.school-classic {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.deep-domains-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 14px;
+}
+
+.domain-box {
+  background: #fdfcf9;
+  border: 1px solid #ebe8df;
+  border-left: 3.5px solid var(--brand-primary);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.domain-box:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.domain-box h4 {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.domain-box p {
+  font-size: 0.88rem;
+  color: var(--text-body);
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.easy-tip-box {
+  display: block;
+  background: #fefce8;
+  border: 1px solid #fef08a;
+  border-radius: 8px;
+  padding: 9px 13px;
+  margin-bottom: 8px;
+  color: #854d0e;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.bullet-line {
+  display: block;
+  margin-bottom: 6px;
+  padding-left: 2px;
+}
+
+/* Đại Vận & Lưu Niên Cards */
+.daivan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.daivan-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.daivan-card:hover {
+  border-color: var(--border-gold);
+  background: var(--bg-accent-soft);
+}
+
+.daivan-card.active {
+  border: 2px solid var(--brand-primary);
+  background: var(--bg-accent-soft);
+  box-shadow: var(--shadow-sm);
+}
+
+.luunien-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.luunien-item {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  text-align: center;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+
+.luunien-item:hover {
+  border-color: var(--border-gold);
+  background: var(--bg-accent-soft);
+}
+
+.luunien-item.active {
+  border: 2px solid var(--brand-primary);
+  background: var(--bg-accent-soft);
+}
+
+/* ==========================================================================
+   8. BÀN LÁ SỐ TỬ VI 12 CUNG TRUYỀN THỐNG SÁNG RÕ, DỄ NHÌN
+   ========================================================================== */
+.tuvi-board-container {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tuvi-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(240px, 1fr));
+  grid-template-rows: repeat(4, minmax(225px, auto));
+  gap: 7px;
+  min-width: 990px;
+  background: linear-gradient(180deg, #e4dccb 0%, #d8cfba 100%);
+  padding: 8px;
+  border-radius: var(--radius-lg);
+  border: 2px solid #c4b595;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08), inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+#tuvi-svg-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.tuvi-palace {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid #ded5c4;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+
+.tuvi-palace:hover {
+  border-color: var(--brand-primary);
+  background: #fffdfa;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(180, 83, 9, 0.12);
+}
+
+.tuvi-palace.selected-palace {
+  border: 2.5px solid var(--brand-primary);
+  background: #fefcf5;
+  box-shadow: 0 6px 20px rgba(180, 83, 9, 0.22);
+  transform: translateY(-2px);
+}
+
+.tuvi-palace.tam-hop-palace {
+  border: 1.5px dashed #0284c7;
+  background: #f8fdff;
+}
+
+.palace-chi-5  { grid-column: 1; grid-row: 1; }
+.palace-chi-6  { grid-column: 2; grid-row: 1; }
+.palace-chi-7  { grid-column: 3; grid-row: 1; }
+.palace-chi-8  { grid-column: 4; grid-row: 1; }
+.palace-chi-4  { grid-column: 1; grid-row: 2; }
+.palace-chi-9  { grid-column: 4; grid-row: 2; }
+.palace-chi-3  { grid-column: 1; grid-row: 3; }
+.palace-chi-10 { grid-column: 4; grid-row: 3; }
+.palace-chi-2  { grid-column: 1; grid-row: 4; }
+.palace-chi-1  { grid-column: 2; grid-row: 4; }
+.palace-chi-0  { grid-column: 3; grid-row: 4; }
+.palace-chi-11 { grid-column: 4; grid-row: 4; }
+
+.tuvi-thien-ban {
+  grid-column: 2 / 4;
+  grid-row: 2 / 4;
+  background: #faf7f0;
+  border: 2px solid #d4c49e;
+  border-radius: 10px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 1;
+}
+
+.palace-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee9dc;
+  padding-bottom: 5px;
+  margin-bottom: 6px;
+}
+
+.palace-can-chi {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.palace-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+}
+
+.palace-badges {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.badge-than {
+  background: #b91c1c;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.badge-lainhan {
+  background: #0f766e;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.palace-chinh-tinh {
+  min-height: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  background: #fcfaf5;
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.chinh-tinh-item {
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  line-height: 1.3;
+}
+
+.chinh-tinh-item:hover {
+  text-decoration: underline;
+}
+
+.palace-phu-tinh {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  font-size: 0.76rem;
+  flex: 1;
+}
+
+.phu-tot-col {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.phu-xau-col {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.star-item {
+  cursor: pointer;
+  line-height: 1.3;
+}
+
+.star-item:hover {
+  text-decoration: underline;
+}
+
+.star-bold {
+  font-weight: 700;
+}
+
+.palace-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #eee9dc;
+  padding-top: 5px;
+  margin-top: 6px;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.tuan-triet-badge {
+  display: inline-block;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 4px;
+}
+
+.palace-deep-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--brand-primary);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+
+.palace-layers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+/* Modal Từ Điển */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 41, 59, 0.45);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  background: #ffffff;
+  border: 2px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  max-width: 580px;
+  width: 100%;
+  padding: 24px 28px;
+  box-shadow: var(--shadow-md);
+}
+
+.modal-box h3 {
+  color: var(--brand-primary);
+  font-size: 1.2rem;
+  margin: 4px 0 12px;
+}
+
+/* Cửu Cung Phong Thủy 3x3 Grid */
+.cuu-cung-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  background: #e6dfd1;
+  padding: 10px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-gold);
+}
+
+@media (max-width: 720px) {
+  .cuu-cung-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cuu-cung-cell {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.month-luck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.month-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Thanh Lộ Trình 5 Bước Bát Tự */
+.bazi-step-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-pill {
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-body);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  padding: 5px 11px;
+  border-radius: 999px;
+  transition: all 0.16s ease;
+}
+
+.step-pill:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+  background: var(--bg-accent-soft);
+}
+
+.step-pill-highlight {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+/* Sơ đồ Vòng Tương Sinh Ngũ Hành (Chuyên đề 3) */
+.flow-cycle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.flow-node {
+  flex: 1 1 135px;
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+}
+
+.flow-arrow {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--brand-primary);
+  padding: 0 4px;
+}
+
+/* Bảng Lục Thân & Ngũ Tạng Đông Y */
+.adv-clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.adv-clean-table th {
+  background: #f3efe6;
+  color: var(--text-main);
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-gold);
+}
+
+.adv-clean-table td {
+  padding: 11px 12px;
+  font-size: 0.85rem;
+  color: var(--text-body);
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.adv-clean-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Thanh đo Hàn Nhiệt / Táo Thấp Đông Y */
+.climate-meter-track {
+  height: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0284c7 0%, #10b981 50%, #dc2626 100%);
+  position: relative;
+  margin: 10px 0 6px;
+}
+
+.climate-meter-thumb {
+  position: absolute;
+  top: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 3px solid #1e293b;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+}
+
+/* ==========================================================================
+   11. BẢN TIN VẬN KHÍ HÔM NAY, TÌM KIẾM NHANH, KINH DỊCH & THẺ HỘ MỆNH (UX/UI MỚI)
+   ========================================================================== */
+.daily-and-search-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.daily-luck-banner {
+  background: linear-gradient(135deg, #fffdf9 0%, #fef9ec 100%);
+  border: 1.5px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.daily-compact-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.daily-compact-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.daily-expanded-panel {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-gold);
+}
+
+.global-search-bar {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 320px;
+}
+
+.search-icon {
+  font-size: 1rem;
+  color: var(--brand-primary);
+}
+
+.quick-jump-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.global-search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 2px solid var(--brand-primary);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+  max-height: 360px;
+  overflow-y: auto;
+  z-index: 60;
+  padding: 8px;
+}
+
+.search-hit-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border-light);
+  transition: background 0.14s ease;
+}
+
+.search-hit-item:last-child {
+  border-bottom: none;
+}
+
+.search-hit-item:hover {
+  background: var(--bg-accent-soft);
+}
+
+@keyframes pulseHighlightGold {
+  0% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.55); }
+  50% { box-shadow: 0 0 0 8px rgba(180, 83, 9, 0.18); }
+  100% { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0); }
+}
+
+.search-highlight-pulse {
+  animation: pulseHighlightGold 2.2s ease-out;
+  border-color: var(--brand-primary) !important;
+}
+
+/* Hào Quẻ Kinh Dịch */
+.hexagram-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.hexagram-visual-box {
+  background: #ffffff;
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+.yao-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 7px;
+  width: 150px;
+  margin: 12px auto;
+}
+
+.yao-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 12px;
+}
+
+.yao-yang {
+  width: 100%;
+  height: 10px;
+  background: #b45309;
+  border-radius: 3px;
+}
+
+.yao-yin {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: 10px;
+}
+
+.yao-yin span {
+  width: 44%;
+  height: 100%;
+  background: #1e293b;
+  border-radius: 3px;
+}
+
+.yao-moving .yao-yang,
+.yao-moving .yao-yin span {
+  background: #dc2626;
+  box-shadow: 0 0 6px rgba(220, 38, 38, 0.45);
+}
+
+/* Floating Quick Dock & Toast */
+.floating-dock {
+  position: fixed;
+  bottom: 20px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 95;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(223, 194, 136, 0.65);
+  border-radius: 999px;
+  padding: 6px 12px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(0,0,0,0.04);
+  max-width: 92vw;
+  overflow-x: auto;
+  scrollbar-width: none;
+  transition: all 0.25s ease;
+}
+
+.floating-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.floating-dock:hover {
+  box-shadow: 0 14px 36px rgba(180, 83, 9, 0.2), 0 4px 10px rgba(0,0,0,0.05);
+  border-color: var(--brand-primary);
+}
+
+.dock-btn {
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  color: var(--text-body);
+  font-size: 0.77rem;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+
+.dock-btn:hover {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px rgba(180, 83, 9, 0.28);
+}
+
+.hk-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 100;
+}
+
+.hk-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   12. KỲ MÔN ĐỘN GIÁP, ĐỒNG HỒ KINH LẠC, THẦN SỐ HỌC, SIM SỐ & NHÓM
+   ========================================================================== */
+.qimen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.qimen-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.qimen-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.qimen-card.qimen-best {
+  border: 2px solid #15803d;
+  background: #f0fdf4;
+  box-shadow: 0 4px 14px rgba(21, 128, 61, 0.12);
+}
+
+.bodyclock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.bodyclock-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.bodyclock-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.bodyclock-card.bodyclock-now {
+  border: 2px solid var(--brand-primary);
+  background: #fffdf5;
+  box-shadow: 0 4px 14px rgba(180, 83, 9, 0.15);
+}
+
+.numerology-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.numerology-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 18px 14px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease;
+}
+
+.numerology-card:hover {
+  transform: translateY(-2px);
+}
+
+.numerology-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d97706, #b45309);
+  color: #ffffff;
+  font-size: 1.7rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+  box-shadow: 0 4px 12px rgba(180, 83, 9, 0.25);
+  border: 3px solid #fef3c7;
+}
+
+.star-radar-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-top: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.simplate-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.pythagoras-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.pythagoras-cell {
+  background: #fafaf9;
+  border: 1.5px solid #e7e5e4;
+  border-radius: 12px;
+  padding: 12px 6px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.pythagoras-cell.has-number {
+  background: #fdfaf3;
+  border-color: #d97706;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.12);
+  transform: scale(1.02);
+}
+
+.pythagoras-cell .cell-digits {
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: var(--brand-primary);
+  min-height: 30px;
+  letter-spacing: 2px;
+}
+
+.pythagoras-cell .cell-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.number-suggest-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: #fdfaf3;
+  border: 1px solid var(--border-gold);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.number-suggest-pill:hover {
+  background: var(--brand-primary);
+  color: #ffffff;
+  border-color: var(--brand-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(180, 83, 9, 0.2);
+}
+
+/* Executive Team Cards */
+.team-role-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.team-role-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.team-role-card.role-ceo { border-top: 3.5px solid #b45309; }
+.team-role-card.role-cfo { border-top: 3.5px solid #0f766e; }
+.team-role-card.role-cmo { border-top: 3.5px solid #2563eb; }
+.team-role-card.role-bridge { border-top: 3.5px solid #7c3aed; }
+
+.team-role-badge {
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+.role-ceo .team-role-badge { color: #b45309; }
+.role-cfo .team-role-badge { color: #0f766e; }
+.role-cmo .team-role-badge { color: #2563eb; }
+.role-bridge .team-role-badge { color: #7c3aed; }
+
+/* Auspicious Date Picker Styles */
+.auspicious-event-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.auspicious-event-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-body);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.auspicious-event-btn:hover {
+  border-color: var(--border-gold);
+  background: #fdfaf3;
+  color: var(--brand-primary);
+  transform: translateY(-1px);
+}
+
+.auspicious-event-btn.active {
+  background: var(--brand-primary);
+  color: #ffffff;
+  border-color: var(--brand-primary);
+  box-shadow: 0 2px 8px rgba(180, 83, 9, 0.25);
+}
+
+.date-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.date-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.date-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.date-card.date-gold {
+  border-top: 3.5px solid #b45309;
+  background: #fffdfa;
+}
+
+.date-card.date-auspicious {
+  border-top: 3.5px solid #0f766e;
+}
+
+.date-card.date-avoid {
+  border-top: 3.5px solid #dc2626;
+  opacity: 0.85;
+}
+
+/* Astro-Cartography & Geo Fengshui */
+.astrogeo-hero {
+  background: linear-gradient(135deg, #fdfbf7, #fef6e9);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.astrogeo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.astrogeo-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.astrogeo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.astrogeo-tag-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-body);
+  margin: 2px 4px 2px 0;
+}
+
+/* Enhanced Vietnam Provinces Astro-Cartography */
+.province-filter-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 2px 10px;
+  margin-bottom: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.province-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border-light);
+  background: #ffffff;
+  color: var(--text-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.province-filter-btn:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.province-filter-btn.active {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(180, 83, 9, 0.25);
+}
+
+.province-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.prov-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.18s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.prov-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-gold);
+}
+
+.prov-card-prime {
+  border-left: 4px solid #15803d;
+  background: #fcfffd;
+}
+
+.prov-card-support {
+  border-left: 4px solid #0f766e;
+  background: #fbfdfd;
+}
+
+.prov-card-caution {
+  border-left: 4px solid #dc2626;
+  opacity: 0.9;
+}
+
+.prov-inspector-card {
+  background: linear-gradient(135deg, #fffdfa, #fdf8ef);
+  border: 1.5px solid var(--border-gold);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.prov-score-track {
+  width: 100%;
+  height: 6px;
+  background: #f1f5f9;
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+
+.prov-score-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* ==========================================================================
+   NEW MODULES: AI CHAT • RADAR MARRIAGE • FACE • JOURNAL • FLOORPLAN • DOSSIER
+   ========================================================================== */
+
+/* 1. AI Chat Advisor */
+.ai-chat-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ai-chat-messages {
+  max-height: 480px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px;
+  background: #fafaf9;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+}
+
+.ai-msg {
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  max-width: 90%;
+  animation: fadeIn 0.2s ease;
+}
+
+.ai-msg-user {
+  align-self: flex-end;
+  background: #b45309;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.ai-msg-assistant {
+  align-self: flex-start;
+  background: #ffffff;
+  color: var(--text-body);
+  border: 1px solid var(--border-light);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+}
+
+.ai-quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ai-prompt-btn {
+  background: #fdfaf3;
+  border: 1px solid var(--border-gold);
+  border-radius: 16px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--brand-primary);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.ai-prompt-btn:hover {
+  background: var(--brand-primary);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.ai-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* 2. Marriage Radar */
+.marriage-radar-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-top: 16px;
+}
+
+.marriage-axes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.marriage-axis-box {
+  background: #fdfcf9;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  transition: transform 0.16s ease;
+}
+
+.marriage-axis-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-gold);
+}
+
+/* 3. Face & Physiognomy */
+.face-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.face-card-btn {
+  background: #ffffff;
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.face-card-btn:hover {
+  border-color: var(--border-gold);
+  background: #fdfaf3;
+  transform: translateY(-2px);
+}
+
+.face-card-btn.active {
+  border-color: var(--brand-primary);
+  background: #fffdf5;
+  box-shadow: 0 3px 10px rgba(180, 83, 9, 0.15);
+}
+
+.face-zone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.face-zone-box {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-left: 3.5px solid var(--brand-primary);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* 4. Luck Journal */
+.luck-journal-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.journal-star-btn {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 2px 4px;
+  filter: grayscale(1);
+  transition: all 0.15s ease;
+}
+
+.journal-star-btn.active, .journal-star-btn:hover {
+  filter: none;
+  transform: scale(1.15);
+}
+
+.journal-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.journal-entry-card {
+  background: #fdfcf9;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 5. Floorplan Overlay 3x3 */
+.floorplan-grid-3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.floorplan-cell {
+  background: #ffffff;
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 14px 10px;
+  text-align: center;
+  transition: all 0.18s ease;
+  position: relative;
+}
+
+.floorplan-cell.cell-good {
+  border-color: #0f766e;
+  background: #f0fdfa;
+}
+
+.floorplan-cell.cell-bad {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.floorplan-cell.cell-center {
+  border-color: var(--brand-primary);
+  background: #fffdf5;
+}
+
+.floorplan-cell.cell-door {
+  border: 2.5px solid var(--brand-primary);
+  background: #fffbeb;
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.22), var(--shadow-md);
+  transform: translateY(-2px);
+  z-index: 2;
+}
+
+.floorplan-cell.cell-toa {
+  border: 2px dashed #64748b;
+  background: #f8fafc;
+}
+
+/* 6. Executive Dossier Modal */
+.dossier-modal-box {
+  background: #ffffff;
+  border: 2px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  max-width: 860px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.dossier-cover {
+  text-align: center;
+  border-bottom: 2px solid var(--border-gold);
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.dossier-seal {
+  width: 80px;
+  height: 80px;
+  border: 3px double #dc2626;
+  border-radius: 50%;
+  color: #dc2626;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px auto;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  transform: rotate(-10deg);
+}
+
+/* 7. Enhanced Numerology Styles */
+.numerology-custom-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.pinnacle-pyramid-wrap {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  margin: 18px 0;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.pyramid-svg-container {
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.personal-months-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.month-card-cell {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  text-align: center;
+  transition: all 0.16s ease;
+}
+
+.month-card-cell:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(180, 83, 9, 0.1);
+}
+
+.month-card-cell.current-month {
+  border: 2px solid var(--brand-primary);
+  background: #fffdf5;
+}
+
+/* 8. Mystic Tarot Divination System */
+.tarot-stage {
+  background: linear-gradient(145deg, #0d1322 0%, #151e33 50%, #0d1322 100%);
+  border: 2px solid rgba(217, 119, 6, 0.4);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  color: #f1f5f9;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tarot-stage::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.tarot-mode-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.tarot-mode-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  color: #cbd5e1;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tarot-mode-btn:hover {
+  background: rgba(217, 119, 6, 0.2);
+  color: #fef08a;
+  border-color: var(--border-gold);
+}
+
+.tarot-mode-btn.active {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+  color: #ffffff;
+  border-color: #fef08a;
+  box-shadow: 0 0 12px rgba(217, 119, 6, 0.4);
+}
+
+.tarot-prompt-box {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+
+.tarot-deck-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 18px 0;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 10px;
+}
+
+.tarot-card-deck-item {
+  width: 48px;
+  height: 78px;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border: 1.5px solid rgba(217, 119, 6, 0.5);
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  user-select: none;
+}
+
+.tarot-card-deck-item:hover {
+  transform: translateY(-10px) scale(1.08);
+  border-color: #fef08a;
+  box-shadow: 0 8px 16px rgba(217, 119, 6, 0.35);
+  z-index: 5;
+}
+
+.tarot-card-deck-item.selected {
+  transform: translateY(-14px) scale(1.12);
+  border-color: #38bdf8;
+  background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.6);
+  z-index: 10;
+}
+
+.tarot-card-deck-item .card-back-pattern {
+  width: 36px;
+  height: 64px;
+  border: 1px dashed rgba(217, 119, 6, 0.6);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fbbf24;
+  font-size: 0.95rem;
+}
+
+.tarot-reading-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.tarot-reading-card {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1.5px solid rgba(217, 119, 6, 0.4);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.tarot-reading-card:hover {
+  border-color: #fef08a;
+  transform: translateY(-2px);
+}
+
+.tarot-card-visual {
+  width: 140px;
+  height: 220px;
+  margin: 0 auto 16px;
+  background: #ffffff;
+  border: 3px double #b45309;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  color: #1e293b;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.5s ease;
+}
+
+.tarot-card-visual.is-reversed {
+  transform: rotate(180deg);
+}
+
+.tarot-card-visual .card-top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #b45309;
+}
+
+.tarot-card-visual .card-center-icon {
+  font-size: 3.2rem;
+  text-align: center;
+  line-height: 1;
+  margin: auto 0;
+}
+
+.tarot-card-visual .card-bottom-footer {
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #0f172a;
+  letter-spacing: 0.5px;
+  border-top: 1px solid rgba(180, 83, 9, 0.25);
+  padding-top: 4px;
+}
+
+.tarot-badge-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.tarot-badge-upright {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.tarot-badge-reversed {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+/* ==========================================================================
+   📱 TỐI ƯU HÓA TOÀN DIỆN CHO GIAO DIỆN ĐIỆN THOẠI & MÀN HÌNH NHỎ (MOBILE UX/UI)
+   ========================================================================== */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    font-size: 14.5px;
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
+
+  .app-wrapper {
+    padding: 8px 10px calc(80px + env(safe-area-inset-bottom, 16px));
+    max-width: 100vw;
+  }
+
+  /* 1. Top Header & Brand */
+  .top-header {
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    gap: 10px;
+    border-radius: var(--radius-md);
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .brand-group {
+    gap: 10px;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .bagua-logo {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  .brand-title h1 {
+    font-size: 1.05rem;
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+
+  .brand-title p {
+    font-size: 0.73rem;
+    line-height: 1.35;
+  }
+
+  .header-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .header-actions .btn {
+    flex: 1 1 calc(50% - 6px);
+    min-height: 42px;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    justify-content: center;
+    text-align: center;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  .header-actions #btn-open-dossier,
+  .header-actions #btn-print {
+    flex: 1 1 100%;
+    min-height: 44px;
+    font-size: 0.82rem;
+  }
+
+  /* 2. Control Panel & Form */
+  .control-panel {
+    padding: 14px 14px;
+    margin-bottom: 14px;
+    border-radius: var(--radius-md);
+  }
+
+  .panel-top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .active-profile-summary {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .panel-top-bar > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  #vault-select {
+    width: 100% !important;
+    min-width: 100% !important;
+    font-size: 16px !important;
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .form-group:nth-child(1),
+  .form-group:nth-child(7) {
+    grid-column: span 2;
+  }
+
+  .form-control {
+    font-size: 16px !important;
+    padding: 10px 12px;
+    border-radius: 10px;
+    min-height: 44px;
+  }
+
+  #btn-analyze {
+    padding: 13px 18px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    min-height: 48px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(180, 83, 9, 0.28);
+  }
+
+  /* 3. Tủ Hồ Sơ Đã Lưu Cuộn Ngang */
+  .saved-profiles-panel {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .saved-profiles-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .saved-profiles-actions {
+    justify-content: space-between;
+  }
+
+  .saved-chips-list {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 2px 8px;
+    gap: 6px;
+    scrollbar-width: none;
+  }
+
+  .saved-chips-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .profile-card-chip {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 7px 14px;
+    font-size: 0.8rem;
+    min-height: 38px;
+  }
+
+  /* 4. Thanh Tóm Tắt 4 Thẻ */
+  .summary-ribbon {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .ribbon-card {
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+  }
+
+  .ribbon-card .r-label {
+    font-size: 0.68rem;
+  }
+
+  .ribbon-card .r-value {
+    font-size: 0.95rem;
+  }
+
+  .ribbon-card .r-sub {
+    font-size: 0.72rem;
+  }
+
+  /* 5. Vận Khí & Thanh Tìm Kiếm */
+  .daily-and-search-wrap {
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+
+  .daily-luck-banner {
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+  }
+
+  .quick-jump-pills {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 0 6px;
+    gap: 6px;
+    scrollbar-width: none;
+  }
+
+  .quick-jump-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .quick-jump-pills .chip {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 6px 12px;
+    font-size: 0.76rem;
+    min-height: 36px;
+  }
+
+  /* 6. Thanh Điều Hướng 6 Mục Chính Sticky */
+  .main-tabs {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px;
+    gap: 6px;
+    margin-bottom: 14px;
+    border-radius: 999px;
+    scrollbar-width: none;
+    background: #e4ded2;
+    position: sticky;
+    top: 6px;
+    z-index: 95;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .main-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+    min-height: 38px;
+    border-radius: 999px;
+  }
+
+  .tab-btn.active {
+    background: #ffffff;
+    color: var(--brand-primary);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  /* 7. Lộ Trình Đọc Bát Tự / Tử Vi Cuộn Ngang */
+  .bazi-step-nav {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 8px;
+    gap: 6px;
+    scrollbar-width: none;
+    margin-bottom: 12px;
+    border-radius: var(--radius-md);
+  }
+
+  .bazi-step-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .step-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    min-height: 36px;
+  }
+
+  /* 8. Thanh Chọn Phân Hệ Sub-tools & 6 Trường Phái */
+  .school-selector-bar {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 8px;
+    gap: 6px;
+    scrollbar-width: none;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .school-selector-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .school-tab-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 7px 13px;
+    font-size: 0.78rem;
+    min-height: 38px;
+  }
+
+  /* 9. Bảng 4 Trụ & Các Khung Bát Tự */
+  .bazi-table-wrap {
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    border-radius: var(--radius-md);
+  }
+
+  .pillar-char {
+    font-size: 1.45rem;
+    padding: 4px 10px;
+  }
+
+  .section-card {
+    padding: 14px 12px;
+    margin-bottom: 14px;
+    border-radius: var(--radius-md);
+  }
+
+  .section-header h2 {
+    font-size: 1.05rem;
+  }
+
+  .domain-box {
+    padding: 12px 10px;
+  }
+
+  .school-card-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .two-col-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .palace-layers-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .astrogeo-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  /* 10. Tử Vi 12 Cung Trên Mobile */
+  .tuvi-board-container {
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    border-radius: var(--radius-md);
+  }
+
+  /* 11. Astro-Cartography 63 Tỉnh Thành Trên Mobile */
+  .province-grid-cards {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .prov-card {
+    padding: 12px 14px;
+  }
+
+  .province-filter-bar {
+    padding: 4px 0 8px;
+    gap: 6px;
+    scrollbar-width: none;
+  }
+
+  .province-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .province-filter-btn {
+    padding: 6px 12px;
+    font-size: 0.76rem;
+    min-height: 36px;
+  }
+
+  .prov-inspector-card {
+    padding: 14px 14px;
+    border-radius: var(--radius-md);
+  }
+
+  /* 12. Áp Mặt Bằng Phong Thủy 3x3 Trên Mobile */
+  .floorplan-directions-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+
+  .floorplan-directions-grid .btn {
+    width: 100% !important;
+    padding: 7px 4px !important;
+    font-size: 0.72rem !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    justify-content: center !important;
+    text-align: center !important;
+    border-radius: 12px !important;
+    min-height: 48px !important;
+  }
+
+  .floorplan-grid-3x3 {
+    max-width: 100%;
+    gap: 5px;
+  }
+
+  .floorplan-cell {
+    padding: 8px 4px;
+    border-radius: 8px;
+  }
+
+  /* 13. Bói Bài Tarot Trên Mobile */
+  .tarot-stage {
+    padding: 16px 12px;
+    border-radius: var(--radius-md);
+  }
+
+  .tarot-deck-area {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    max-width: 100%;
+    padding: 4px;
+  }
+
+  .tarot-card-deck-item {
+    width: 100%;
+    height: 64px;
+  }
+
+  .tarot-card-deck-item .card-back-pattern {
+    width: 85%;
+    height: 85%;
+    font-size: 0.75rem;
+  }
+
+  .tarot-mode-bar {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    gap: 6px;
+  }
+
+  .tarot-mode-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 6px 12px;
+    font-size: 0.76rem;
+    min-height: 36px;
+  }
+
+  .tarot-reading-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  /* 14. Thần Số Học Trên Mobile */
+  .numerology-custom-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .numerology-custom-bar input {
+    max-width: 100% !important;
+    font-size: 16px !important;
+  }
+
+  .personal-months-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .month-card-cell {
+    padding: 6px 4px;
+  }
+
+  .month-card-cell > div:nth-child(2) {
+    font-size: 1.1rem !important;
+  }
+
+  .month-card-cell > div:nth-child(3) {
+    font-size: 0.65rem !important;
+  }
+
+  /* 15. Bottom Navigation Bar Cố Định Dưới Màn Hình */
+  .floating-dock {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100vw;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: none;
+    border-top: 1.5px solid var(--border-gold);
+    border-radius: 18px 18px 0 0;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 12px));
+    box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.1);
+    display: flex;
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px;
+    scrollbar-width: none;
+    z-index: 1000;
+  }
+
+  .floating-dock::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dock-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 7px 13px;
+    font-size: 0.77rem;
+    font-weight: 700;
+    border-radius: 999px;
+    border: 1px solid var(--border-light);
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .dock-btn:active {
+    background: var(--brand-primary);
+    color: #ffffff;
+    border-color: var(--brand-primary);
+  }
+
+  /* 16. Modals */
+  .dossier-modal-box, .modal-box {
+    padding: 16px 12px;
+    max-width: 96vw;
+    border-radius: var(--radius-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .header-actions .btn {
+    font-size: 0.74rem;
+    padding: 6px 6px;
+  }
+
+  .summary-ribbon {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group:nth-child(1),
+  .form-group:nth-child(7) {
+    grid-column: span 1;
+  }
+
+  .floorplan-directions-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .personal-months-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tarot-deck-area {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ==========================================================================
+   TÙY BIẾN CỠ CHỮ (ACCESSIBILITY FONT ZOOM)
+   ========================================================================== */
+html.font-scale-sm { font-size: 14px; }
+html.font-scale-md { font-size: 16px; }
+html.font-scale-lg { font-size: 18px; }
+html.font-scale-xl { font-size: 20px; }
+
+/* ==========================================================================
+   CHẾ ĐỘ BAN ĐÊM (DARK MODE PHONG THỦY)
+   ========================================================================== */
+body.dark-mode {
+  --bg-page: #0b1120;
+  --bg-surface: #131c31;
+  --bg-subtle: #1e293b;
+  --bg-accent-soft: #182238;
+  --bg-glass: rgba(19, 28, 49, 0.95);
+  --border-light: #2d3b55;
+  --border-gold: #855d1d;
+  --border-focus: #f59e0b;
+
+  --text-main: #f8fafc;
+  --text-heading: #f1f5f9;
+  --text-body: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --brand-primary: #f59e0b;
+  --brand-secondary: #14b8a6;
+  --brand-gold: #fbbf24;
+  --brand-gold-bg: rgba(245, 158, 11, 0.16);
+
+  --el-moc-bg: rgba(21, 128, 61, 0.18);
+  --el-moc-border: rgba(34, 197, 94, 0.4);
+  --el-hoa-bg: rgba(194, 65, 12, 0.18);
+  --el-hoa-border: rgba(249, 115, 22, 0.4);
+  --el-tho-bg: rgba(161, 98, 7, 0.18);
+  --el-tho-border: rgba(234, 179, 8, 0.4);
+  --el-kim-bg: rgba(51, 65, 85, 0.35);
+  --el-kim-border: rgba(148, 163, 184, 0.3);
+  --el-thuy-bg: rgba(3, 105, 161, 0.18);
+  --el-thuy-border: rgba(14, 165, 233, 0.4);
+}
+
+body.dark-mode .section-card,
+body.dark-mode .deep-school-block,
+body.dark-mode .deep-domain-card,
+body.dark-mode .domain-box,
+body.dark-mode .control-panel,
+body.dark-mode .form-control,
+body.dark-mode .hk-modal-dialog,
+body.dark-mode .floorplan-room-card,
+body.dark-mode .luunien-item,
+body.dark-mode .bazi-summary-pillar-card,
+body.dark-mode #bazi-tab1-summary-card,
+body.dark-mode #bazi-summary-card,
+body.dark-mode #tuvi-summary-card,
+body.dark-mode #western-summary-card {
+  background: var(--bg-surface) !important;
+  color: var(--text-body);
+  border-color: var(--border-light);
+}
+
+body.dark-mode .bazi-table thead th {
+  background: linear-gradient(180deg, #1e293b 0%, #131c31 100%) !important;
+  color: var(--text-main) !important;
+  border-bottom-color: var(--border-gold);
+}
+
+body.dark-mode .bazi-table td:nth-child(4),
+body.dark-mode .bazi-table th:nth-child(4) {
+  background-color: rgba(245, 158, 11, 0.08) !important;
+}
+
+body.dark-mode .school-selector-bar,
+body.dark-mode .bazi-step-nav {
+  background: var(--bg-subtle) !important;
+  border-color: var(--border-light) !important;
+}
+
+body.dark-mode .easy-tip-box {
+  background: rgba(245, 158, 11, 0.12) !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+  color: #fde68a !important;
+}
+
+body.dark-mode .deep-school-header {
+  background: transparent !important;
+  border-bottom-color: var(--border-light);
+}
+
+body.dark-mode .form-control {
+  background-color: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+body.dark-mode .adv-clean-table th {
+  background-color: #1e293b;
+  color: #f1f5f9;
+}
+
+body.dark-mode .adv-clean-table td {
+  border-color: #2d3b55;
+  color: #cbd5e1;
+}
+
+body.dark-mode .chip {
+  background-color: var(--bg-subtle);
+  color: var(--text-body);
+  border-color: var(--border-light);
+}
+
+body.dark-mode .school-tab-btn {
+  background-color: var(--bg-subtle);
+  color: var(--text-body);
+  border-color: var(--border-light);
+}
+
+body.dark-mode .school-tab-btn.active {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   MODAL POPUP (SỔ TAY & TÌM KIẾM NHANH)
+   ========================================================================== */
+.hk-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.hk-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+}
+.hk-modal-dialog {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.hk-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-light);
+}
+.hk-modal-close {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.hk-modal-close:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+.hk-modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+}
+
+/* ==========================================================================
+   TỐI ƯU HÓA IN ẤN & XUẤT FILE PDF KHỔ A4 (PRINT STYLESHEET)
+   ========================================================================== */
+.print-only-banner {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 10mm;
+  }
+  body, html {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10.5pt !important;
+  }
+  .hk-app {
+    padding: 0 !important;
+  }
+  .top-header,
+  .control-panel,
+  .header-actions,
+  .main-tabs,
+  .bazi-step-nav,
+  .school-selector-bar,
+  .daily-and-search-wrap,
+  .floating-dock,
+  .hk-toast,
+  .hk-modal,
+  .quick-jump-pills,
+  .btn,
+  .chip,
+  button {
+    display: none !important;
+  }
+  .print-only-banner {
+    display: block !important;
+    border: 2px solid #b45309;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    background: #fdfbf7 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-brand-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #dfc288;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .print-logo {
+    font-size: 14pt;
+    font-weight: 800;
+    color: #b45309 !important;
+  }
+  .print-doc-title {
+    font-size: 12pt;
+    font-weight: 800;
+    color: #1e293b !important;
+  }
+  .print-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    font-size: 9.5pt;
+  }
+  .print-date-stamp {
+    font-size: 8pt;
+    color: #64748b;
+    margin-top: 8px;
+    text-align: right;
+  }
+  .tab-pane.active {
+    display: block !important;
+  }
+  .section-card,
+  .deep-school-block,
+  .deep-domain-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    margin-bottom: 14px !important;
+    background: #ffffff !important;
+  }
+}
